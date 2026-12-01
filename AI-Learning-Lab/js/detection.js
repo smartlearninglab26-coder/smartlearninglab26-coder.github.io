@@ -38,8 +38,15 @@
       ctx.strokeRect(x, y, w, h);
 
       // Un-mirror text so labels read forward inside the mirrored preview
+     // Draw labels normally without mirroring
       const label = `${pred.class} ${Math.round(pred.score * 100)}%`;
       const tw = ctx.measureText(label).width + 8;
+
+      ctx.fillStyle = "#10172ad9";
+      ctx.fillRect(x, Math.max(16, y) - 14, tw, 16);
+
+      ctx.fillStyle = "#a9f0dc";
+      ctx.fillText(label, x + 4, Math.max(16, y) - 2);
       ctx.save();
       ctx.translate(x + w, Math.max(16, y));
       ctx.scale(-1, 1);
