@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Explore live AI object detection using your webcam with Smart Learning Lab.">
+
+<title>Live Object Detection | Smart Learning Lab</title>
+
+<style>
+:root {
+    --navy: #192544;
+    --purple: #7656d8;
+    --purple-light: #f0edff;
+    --green: #20b486;
+    --bg: #f5f6fc;
+    --text: #263449;
+    --muted: #758096;
+    --border: #e7e9f2;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 17px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #b9a7ff;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #192544, #4056a0, #7656d8);
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.tagline {
+    color: #d8d0ff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 44px);
+    margin-bottom: 10px;
+}
+
+.hero p {
+    max-width: 680px;
+    margin: auto;
+    color: #e5eaff;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 18px 60px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.intro h2 {
+    color: var(--navy);
+    font-size: 26px;
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 20px rgba(30,40,80,.05);
+}
+
+.panel h2 {
+    color: var(--navy);
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.panel > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.camera-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(230px, .7fr);
+    gap: 25px;
+    align-items: center;
+}
+
+.video-stage {
+    width: 100%;
+    max-width: 540px;
+    aspect-ratio: 4 / 3;
+    background: #111827;
+    border-radius: 14px;
+    position: relative;
+    overflow: hidden;
+    margin: auto;
+}
+
+#camera-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+    transform: none;
+}
+
+#overlay-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+}
+
+#video-placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+.camera-icon {
+    font-size: 52px;
+    margin-bottom: 10px;
+}
+
+#video-placeholder p {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+#video-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #dc3545;
+    color: white;
+    padding: 5px 11px;
+    font-size: 11px;
+    border-radius: 20px;
+    z-index: 4;
+}
+
+.camera-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.camera-controls label {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: white;
+    color: var(--text);
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btn {
+    border: none;
+    border-radius: 9px;
+    padding: 11px 17px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: var(--purple);
+    color: white;
+}
+
+.btn-secondary {
+    background: #edf0f8;
+    color: var(--navy);
+}
+
+.btn-danger {
+    background: #ffe9eb;
+    color: #c0394b;
+}
+
+.status {
+    background: var(--purple-light);
+    color: #5d4ba4;
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    min-height: 43px;
+}
+
+.chip {
+    background: #fee2e2;
+    color: #b42335;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    width: fit-content;
+}
+
+.chip.online {
+    background: #dcfce7;
+    color: #16804c;
+}
+
+.settings {
+    margin-top: 15px;
+}
+
+.settings label {
+    display: block;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.settings input {
+    width: 100%;
+    accent-color: var(--purple);
+}
+
+.detection-summary {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 17px;
+}
+
+.stat {
+    flex: 1;
+    min-width: 120px;
+    background: #f5f3ff;
+    border-radius: 11px;
+    padding: 15px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 23px;
+    color: var(--purple);
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#detection-results {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.detection-item {
+    background: #e4f8f1;
+    color: #147653;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.empty {
+    color: var(--muted);
+    background: #f7f8fc;
+    border-radius: 9px;
+    padding: 14px;
+    font-size: 13px;
+    width: 100%;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.info-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 18px;
+    text-align: center;
+}
+
+.info-card div {
+    font-size: 30px;
+}
+
+.info-card h3 {
+    color: var(--navy);
+    font-size: 15px;
+    margin: 7px 0;
+}
+
+.info-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 13px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+@media(max-width: 750px) {
+    .camera-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 500px) {
+    main {
+        padding: 22px 12px 45px;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    header {
+        justify-content: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎓 SMART <span>LEARNING LAB</span></div>
+    <a href="index.html">← Back to AI Learning Lab</a>
+</header>
+
+<section class="hero">
+    <div class="tagline">LEARN • PLAY • EXPLORE • CREATE</div>
+    <h1>🔍 Live Object Detection</h1>
+    <p>
+        Discover how artificial intelligence can recognise
+        everyday objects through your webcam in real time.
+    </p>
+</section>
+
+<main>
+
+    <div class="intro">
+        <h2>Explore the World with AI</h2>
+        <p>
+            Point your camera at an object and watch the AI
+            identify what it sees.
+        </p>
+    </div>
+
+    <!-- CAMERA -->
+
+    <section class="panel">
+        <h2>📷 Camera Control</h2>
+        <p>Start your camera before activating object detection.</p>
+
+        <div class="camera-layout">
+
+            <div class="video-stage" id="main-video-slot">
+
+                <video id="camera-video"
+                       autoplay
+                       muted
+                       playsinline></video>
+
+                <canvas id="overlay-canvas"></canvas>
+
+                <div id="video-placeholder">
+                    <div>
+                        <div class="camera-icon">📷</div>
+                        <strong>Camera is waiting</strong>
+                        <p>Click Start Camera to begin.</p>
+                    </div>
+                </div>
+
+                <span id="video-badge" hidden>LIVE CAMERA</span>
+            </div>
+
+            <div class="camera-controls">
+
+                <span class="chip" id="cam-chip">OFFLINE</span>
+
+                <label for="camera-select">Select Camera</label>
+                <select id="camera-select">
+                    <option value="">Searching cameras...</option>
+                </select>
+
+                <div class="button-row">
+                    <button class="btn btn-primary"
+                            id="start-camera">
+                        Start Camera
+                    </button>
+
+                    <button class="btn btn-danger"
+                            id="stop-camera"
+                            disabled>
+                        Stop Camera
+                    </button>
+                </div>
+
+                <button class="btn btn-secondary"
+                        id="refresh-cameras">
+                    ↻ Refresh Cameras
+                </button>
+
+                <div class="status" id="camera-status">
+                    Checking available cameras...
+                </div>
+
+                <small id="side-cam-status" style="color:#758096">
+                    Camera off
+                </small>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- DETECTION CONTROLS -->
+
+    <section class="panel">
+        <h2>⚙️ Detection Settings</h2>
+        <p>
+            Adjust the confidence threshold to control which
+            detected objects are displayed.
+        </p>
+
+        <div class="settings">
+            <label for="score-threshold">
+                Confidence Threshold:
+                <span id="threshold-val">50%</span>
+            </label>
+
+            <input type="range"
+                   id="score-threshold"
+                   min="20"
+                   max="90"
+                   value="50"
+                   step="5">
+        </div>
+
+        <div class="button-row" style="margin-top:20px;">
+            <button class="btn btn-primary"
+                    id="toggle-detection">
+                ▶ Start Object Detection
+            </button>
+        </div>
+
+        <div class="status"
+             id="detection-status"
+             style="margin-top:15px;">
+            Start the camera first, then start object detection.
+        </div>
+    </section>
+
+    <!-- RESULTS -->
+
+    <section class="panel">
+        <h2>🎯 Detection Results</h2>
+        <p>Objects recognised by the AI will appear below.</p>
+
+        <div class="detection-summary">
+            <div class="stat">
+                <strong id="object-count">0</strong>
+                <span>Objects detected</span>
+            </div>
+
+            <div class="stat">
+                <strong id="model-status">Not loaded</strong>
+                <span>AI model status</span>
+            </div>
+        </div>
+
+        <div id="detection-results">
+            <div class="empty">
+                No objects detected yet. Start detection to begin.
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+
+    <div class="intro" style="margin-top:35px;">
+        <h2>How Does It Work?</h2>
+    </div>
+
+    <div class="info-grid">
+        <div class="info-card">
+            <div>📷</div>
+            <h3>1. Capture</h3>
+            <p>Your webcam captures the surrounding scene.</p>
+        </div>
+
+        <div class="info-card">
+            <div>🤖</div>
+            <h3>2. Analyse</h3>
+            <p>An AI model analyses the camera image.</p>
+        </div>
+
+        <div class="info-card">
+            <div>🎯</div>
+            <h3>3. Recognise</h3>
+            <p>AI identifies objects and their locations.</p>
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    <p><strong>🎓 SMART LEARNING LAB</strong></p>
+    <p>Learn • Play • Explore • Create</p>
+    <p>© 2026 Smart Learning Lab. All rights reserved.</p>
+</footer>
+
+<!-- TENSORFLOW AND COCO-SSD -->
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+
+<!-- EXISTING PROJECT SCRIPTS -->
+
+<script src="js/app.js"></script>
+<script src="js/detection.js"></script>
+
+<script>
+const threshold = document.getElementById("score-threshold");
+const thresholdValue = document.getElementById("threshold-val");
+
+threshold.addEventListener("input", () => {
+    thresholdValue.textContent = threshold.value + "%";
+});
+</script>
+
+</body>
+</html>
