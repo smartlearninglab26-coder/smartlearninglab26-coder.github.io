@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Explore artificial intelligence through interactive machine learning games, prediction, classification, handwriting recognition and webcam experiments.">
+
+<title>AI Learning Lab | Smart Learning Lab</title>
+
+<style>
+:root {
+    --navy: #142b4a;
+    --blue: #2563eb;
+    --purple: #7558d9;
+    --light: #f4f7fc;
+    --white: #ffffff;
+    --text: #263449;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.logo span { color: #facc15; }
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover { color: #facc15; }
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #142b4a, #2563eb, #7558d9);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero .tagline {
+    color: #dbeafe;
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 750px;
+    margin: auto;
+    color: #e5eaff;
+    font-size: 17px;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 25px;
+    background: #facc15;
+    color: #142b4a;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero-button:hover { background: white; }
+
+/* SECTIONS */
+
+section { padding: 60px 7%; }
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    color: var(--navy);
+    font-size: 30px;
+}
+
+.section-title p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+/* ACTIVITY CARDS */
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 27px 22px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    transition: 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+}
+
+.emoji {
+    font-size: 43px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.card a {
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.card a:hover { color: var(--purple); }
+
+/* AI EXPLANATION */
+
+.ai-info {
+    background: #e9efff;
+    text-align: center;
+}
+
+.info-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.info-content p {
+    color: #526078;
+    margin-top: 15px;
+}
+
+/* LEARNING LEVELS */
+
+.level-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.level-buttons span {
+    background: white;
+    padding: 12px 22px;
+    border-radius: 25px;
+    color: var(--navy);
+    font-weight: bold;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 13px;
+}
+
+footer p { margin: 5px; }
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .hero { padding: 60px 18px; }
+
+    section { padding: 45px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="logo">🎓 SMART <span>LEARNING LAB</span></div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="science.html">Science</a>
+        <a href="maths.html">Maths</a>
+        <a href="computers.html">Computers</a>
+        <a href="ai.html">AI Lab</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="tagline">EXPLORE • EXPERIMENT • INNOVATE</div>
+
+    <h1>🤖 AI Learning Lab</h1>
+
+    <p>
+        Discover how Artificial Intelligence works!
+        Experiment with machine learning, train simple
+        models, recognise patterns and explore how
+        computers learn from data.
+    </p>
+
+    <a href="#activities" class="hero-button">
+        Start AI Experiments →
+    </a>
+
+</section>
+
+<!-- AI ACTIVITIES -->
+
+<section id="activities">
+
+    <div class="section-title">
+        <h2>Explore AI Activities</h2>
+        <p>Learn Artificial Intelligence by experimenting and creating.</p>
+    </div>
+
+    <div class="game-grid">
+
+        <div class="card">
+            <div class="emoji">🍎</div>
+            <h3>AI Classification</h3>
+            <p>
+                Teach a computer to classify objects
+                using examples. Discover how AI
+                recognises patterns in data.
+            </p>
+            <a href="AI-Learning-Lab/classification.html">
+                Start Classification →
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📈</div>
+            <h3>AI Prediction</h3>
+            <p>
+                Explore how machine learning uses
+                previous data to make predictions
+                about new situations.
+            </p>
+            <a href="AI-Learning-Lab/prediction.html">
+                Try Prediction →
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">✍️</div>
+            <h3>Handwriting Recognition</h3>
+            <p>
+                Draw numbers and train a simple
+                model to recognise your handwriting
+                using machine learning.
+            </p>
+            <a href="AI-Learning-Lab/handwriting.html">
+                Try Handwriting AI →
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📝</div>
+            <h3>AI Knowledge Quiz</h3>
+            <p>
+                Test your knowledge of AI,
+                machine learning, data, algorithms
+                and intelligent systems.
+            </p>
+            <a href="AI-Learning-Lab/quiz.html">
+                Take AI Quiz →
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📷</div>
+            <h3>Live Image Classifier</h3>
+            <p>
+                Use your webcam to teach an AI model
+                to recognise objects using examples
+                collected by you.
+            </p>
+            <a href="AI-Learning-Lab/index.html#classifier">
+                Start Camera Experiment →
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🔍</div>
+            <h3>Object Detection</h3>
+            <p>
+                Explore how AI identifies and locates
+                everyday objects through a live
+                camera feed.
+            </p>
+            <a href="AI-Learning-Lab/index.html#detection">
+                Detect Objects →
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">✋</div>
+            <h3>Hand Gesture Recognition</h3>
+            <p>
+                Discover how AI tracks hand movements
+                and recognises gestures using
+                a webcam.
+            </p>
+            <a href="AI-Learning-Lab/index.html#gestures">
+                Try Hand Gestures →
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- WHAT IS AI -->
+
+<section class="ai-info">
+
+    <div class="info-content">
+
+        <div class="section-title">
+            <h2>What is Artificial Intelligence?</h2>
+        </div>
+
+        <p>
+            Artificial Intelligence (AI) is a field of
+            computer science that develops systems
+            capable of performing tasks that normally
+            require human intelligence.
+        </p>
+
+        <p>
+            Machine Learning is a part of AI in which
+            computers learn patterns from data and
+            use those patterns to make predictions
+            or decisions.
+        </p>
+
+        <p>
+            At Smart Learning Lab, students can explore
+            these ideas through practical experiments
+            rather than simply reading about them.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CLASS LEVELS -->
+
+<section>
+
+    <div class="section-title">
+        <h2>AI Learning by Class Level</h2>
+        <p>Discover artificial intelligence step by step.</p>
+    </div>
+
+    <div class="level-buttons">
+        <span>Classes 3–5</span>
+        <span>Classes 6–8</span>
+        <span>Classes 9–10</span>
+        <span>Teachers & Educators</span>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <p><strong>🎓 SMART LEARNING LAB</strong></p>
+    <p>Learn • Play • Explore • Create</p>
+    <p>© 2026 Smart Learning Lab. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
