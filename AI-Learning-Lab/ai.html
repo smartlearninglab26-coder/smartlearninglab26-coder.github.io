@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10172a">
+  <title>AI Learning Lab — Webcam Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Browser-based ML libraries (first run downloads models from CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/knn-classifier@1.2.2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home"><span class="brand-mark">✳</span><span>AI Learning <b>Lab</b></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-link active" href="#home"><span>⌂</span> Overview &amp; Guide</a>
+        <a class="nav-link" href="#classifier"><span>◈</span> 1. Image Classifier</a>
+        <a class="nav-link" href="#objects"><span>▧</span> 2. Object Detection</a>
+        <a class="nav-link" href="#gestures"><span>✋</span> 3. Hand Gestures</a>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="side-card-head">
+          <span class="live-dot"></span>
+          <strong>LIVE CAMERA</strong>
+        </div>
+        <div class="video-stage">
+          <video id="camera-video" autoplay playsinline muted></video>
+          <canvas id="overlay-canvas"></canvas>
+          <div class="video-placeholder" id="video-placeholder">
+            <div class="camera-glyph">▣</div>
+            <strong>Camera Off</strong>
+            <span>Start camera below</span>
+          </div>
+          <div class="video-badge" id="video-badge" hidden><span class="live-dot"></span> LIVE</div>
+        </div>
+        <p class="side-cam-status" id="side-cam-status">Ready to connect</p>
+      </div>
+
+      <div class="side-foot">100% Local Browser Processing · No Video Uploaded</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">INTERACTIVE COMPUTER VISION LAB</div>
+          <h1 id="page-title">AI Learning Lab</h1>
+        </div>
+        <div class="top-pill"><span class="live-dot"></span> Running on localhost</div>
+      </header>
+
+      <section id="home" class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow light">HANDS-ON MACHINE LEARNING</div>
+          <h2>Teach a computer<br>to <em>see the world.</em></h2>
+          <p>Connect your webcam once and explore three real-time vision models directly in your browser—with live bounding boxes, hand landmarks, and custom training.</p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="#camera-panel">Connect Camera <span>↓</span></a>
+            <a class="ghost-btn" href="#workflow-guide">How it works</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="scan-card">
+            <div class="scan-frame">
+              <span class="corner c1"></span><span class="corner c2"></span>
+              <span class="corner c3"></span><span class="corner c4"></span>
+              <div class="scan-symbol">◉</div>
+            </div>
+            <div class="scan-caption"><span class="live-dot"></span> VISION ENGINE READY</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="workflow-guide" class="workflow-grid">
+        <div class="wf-card">
+          <span class="wf-step">STEP 1</span>
+          <h3>Start Your Camera</h3>
+          <p>Choose your webcam below and allow browser permission. Your live square preview stays pinned on the left as you scroll.</p>
+        </div>
+        <div class="wf-card">
+          <span class="wf-step">STEP 2</span>
+          <h3>Pick an Experiment</h3>
+          <p>Train your own custom classifier, detect 80 everyday objects with bounding boxes, or track 21 hand landmarks.</p>
+        </div>
+        <div class="wf-card">
+          <span class="wf-step">STEP 3</span>
+          <h3>Test &amp; Observe</h3>
+          <p>Hold objects 1–2 feet away in good lighting. Notice how angle, distance, and background affect AI confidence.</p>
+        </div>
+      </section>
+
+      <section id="camera-panel" class="panel camera-panel">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">HARDWARE SETUP</div>
+            <h2>Camera Control &amp; Preview</h2>
+            <p>Select your built-in camera or USB webcam. The square preview on the left updates in real time with detection boxes and hand skeletons.</p>
+          </div>
+          <span class="step-chip" id="cam-chip">OFFLINE</span>
+        </div>
+
+        <div class="camera-hub">
+          <div class="camera-preview-col">
+            <div class="video-stage main-stage" id="main-video-slot">
+              <!-- Video element moves cleanly or mirrors here -->
+            </div>
+            <span class="preview-caption">220 × 220 Live Feed + AI Overlay</span>
+          </div>
+
+          <div class="camera-controls-col">
+            <label class="field-label" for="camera-select">Available cameras</label>
+            <div class="camera-select-row">
+              <select id="camera-select"><option value="">Detecting cameras…</option></select>
+              <button class="btn btn-secondary" id="refresh-cameras" type="button">↻ Refresh</button>
+              <button class="btn btn-primary" id="start-camera" type="button">Start Camera</button>
+              <button class="btn btn-danger" id="stop-camera" type="button" disabled>Stop</button>
+            </div>
+            <p class="hint" id="camera-status" role="status">Camera is off. Select a camera and click Start Camera.</p>
+
+            <div class="privacy-note">
+              <span>♢</span>
+              <div>
+                <strong>Local &amp; Private</strong>
+                <p>All AI models run locally inside your browser tab via TensorFlow.js &amp; MediaPipe. Zero video frames leave your computer.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="experiments-intro">
+        <div>
+          <div class="eyebrow">INTERACTIVE LABS</div>
+          <h2>Three AI Vision Experiments</h2>
+        </div>
+        <p>Start the camera first, then run any experiment below.</p>
+      </section>
+
+      <!-- EXPERIMENT 01 -->
+      <section id="classifier" class="panel experiment-panel">
+        <div class="experiment-title">
+          <div class="experiment-icon purple-bg">◈</div>
+          <div>
+            <div class="eyebrow">EXPERIMENT 01 · TRANSFER LEARNING</div>
+            <h2>Custom Image Classifier</h2>
+            <p>Train a neural network on your own objects (e.g., Pencil vs. Eraser, Left vs. Right).</p>
+          </div>
+        </div>
+        <div class="info-strip">
+          <strong>Workflow:</strong> Add at least two class labels → Hold an object up and click <b>＋ Capture</b> 5–10 times for that class → Repeat for the second class → Click <b>Predict</b> (or enable Live Auto-Predict).
+        </div>
+        <div class="class-layout">
+          <div class="class-form">
+            <label class="field-label" for="class-name">Create a class label</label>
+            <form class="inline-form" id="add-class-form">
+              <input id="class-name" type="text" maxlength="24" placeholder="e.g. Pencil, Notebook, Hand">
+              <button class="btn btn-primary" id="add-class" type="submit">＋ Add Class</button>
+            </form>
+            <div class="class-list" id="class-list">
+              <div class="empty-state">No classes yet. Add at least two classes above to begin training.</div>
+            </div>
+            <div class="button-row">
+              <button class="btn btn-primary" id="predict-class" type="button" disabled>Predict Once</button>
+              <button class="btn btn-secondary" id="toggle-auto-predict" type="button" disabled>▶ Live Predict: Off</button>
+              <button class="btn btn-danger" id="reset-classifier" type="button" disabled>Reset</button>
+            </div>
+            <p class="hint" id="classifier-status">Start the camera and add two or more classes.</p>
+          </div>
+          <div class="prediction-box">
+            <div class="eyebrow">MODEL PREDICTION</div>
+            <div class="prediction-result" id="class-result">—</div>
+            <div class="confidence-track"><div id="class-confidence-bar"></div></div>
+            <p id="class-confidence">Capture examples for 2+ classes, then predict.</p>
+            <div class="mini-note">Tip: Capture examples from slightly different angles and distances so the model generalizes well.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIMENT 02 -->
+      <section id="objects" class="panel experiment-panel">
+        <div class="experiment-title">
+          <div class="experiment-icon mint-bg">▧</div>
+          <div>
+            <div class="eyebrow">EXPERIMENT 02 · COCO-SSD MODEL</div>
+            <h2>Real-Time Object Detection</h2>
+            <p>Detects 80 common everyday objects and draws live bounding boxes on your camera preview.</p>
+          </div>
+        </div>
+        <div class="info-strip">
+          <strong>Try showing:</strong> a person/face, cell phone, bottle, cup, book, chair, laptop, keyboard, mouse, scissors, or clock about 1–2 feet from the lens.
+        </div>
+        <div class="action-line">
+          <button class="btn btn-primary" id="toggle-detection" type="button">Start Object Detection</button>
+          <label class="threshold-control" for="score-threshold">
+            Min confidence: <strong id="threshold-val">40%</strong>
+            <input id="score-threshold" type="range" min="20" max="80" value="40" step="5">
+          </label>
+          <span class="hint" id="detection-status">Model loads automatically when started.</span>
+        </div>
+        <div class="results-strip" id="detection-results">Detected objects and confidence scores will appear here.</div>
+      </section>
+
+      <!-- EXPERIMENT 03 -->
+      <section id="gestures" class="panel experiment-panel">
+        <div class="experiment-title">
+          <div class="experiment-icon orange-bg">✋</div>
+          <div>
+            <div class="eyebrow">EXPERIMENT 03 · MEDIAPIPE HANDS</div>
+            <h2>Hand Gesture Recognition</h2>
+            <p>Tracks 21 3D hand landmarks in real time and draws the hand skeleton on the video preview.</p>
+          </div>
+        </div>
+        <div class="info-strip">
+          <strong>Workflow:</strong> Click <b>Start Hand Tracking</b> and hold one upright hand with your palm facing the camera inside the frame.
+        </div>
+        <div class="action-line">
+          <button class="btn btn-primary" id="toggle-hands" type="button">Start Hand Tracking</button>
+          <span class="hint" id="hands-status">Show one hand clearly in front of the camera.</span>
+        </div>
+        <div class="gesture-output">
+          <div class="gesture-emoji" id="gesture-emoji">✋</div>
+          <div>
+            <div class="eyebrow">DETECTED GESTURE</div>
+            <strong id="gesture-name">Waiting for hand tracking…</strong>
+            <p id="gesture-detail">Start hand tracking and place your hand in view.</p>
+          </div>
+        </div>
+        <div class="gesture-key">
+          <span>✊ Fist</span>
+          <span>☝ Pointing (1)</span>
+          <span>✌ Peace / Two (2)</span>
+          <span>🤟 Three</span>
+          <span>🖐 Four</span>
+          <span>✋ Open Palm (5)</span>
+        </div>
+      </section>
+
+      <section class="bottom-note">
+        <span>✦</span>
+        <p><strong>AI Learning Note:</strong> Machine learning models do not "understand" objects the way humans do—they match visual patterns learned from training data. Lighting, distance, and background clutter directly affect accuracy.</p>
+      </section>
+
+      <footer>
+        <span>AI Learning Lab · Webcam Edition</span>
+        <span>Built for interactive classroom &amp; self-paced exploration</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/classifier.js"></script>
+  <script src="js/detection.js"></script>
+  <script src="js/gestures.js"></script>
+</body>
+</html>
