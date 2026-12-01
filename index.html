@@ -4,6 +4,646 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore interactive Science Games for Classes 5 to 10 at Smart Learning Lab.">
+<title>Science Games | Smart Learning Lab</title>
+
+<style>
+:root {
+    --navy: #142b4a;
+    --blue: #2563eb;
+    --yellow: #ffc83d;
+    --light: #f4f7fc;
+    --text: #263449;
+    --muted: #65748b;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: white;
+    line-height: 1.6;
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.logo-icon { font-size: 30px; }
+
+nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover { color: var(--yellow); }
+
+.hero {
+    background: linear-gradient(135deg, #142b4a, #245c9e);
+    color: white;
+    padding: 55px 7%;
+    text-align: center;
+}
+
+.hero .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.13);
+    padding: 7px 18px;
+    border-radius: 30px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin-bottom: 12px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    color: #e0eaff;
+}
+
+.hero .back {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--yellow);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+section { padding: 45px 7%; }
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    color: var(--navy);
+    font-size: 28px;
+}
+
+.section-heading p { color: var(--muted); }
+
+.class-section { background: var(--light); }
+
+.class-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.class-btn {
+    background: white;
+    border: 1px solid #ccd7e7;
+    color: var(--navy);
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.class-btn:hover,
+.class-btn.active {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+}
+
+.content {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.class-content h2 {
+    color: var(--navy);
+    margin-bottom: 20px;
+    font-size: 25px;
+}
+
+.chapter {
+    background: white;
+    border: 1px solid #e3eaf4;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(20,43,74,0.05);
+}
+
+.chapter summary {
+    background: #f8faff;
+    padding: 17px 20px;
+    cursor: pointer;
+    color: var(--navy);
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.chapter summary:hover { background: #edf4ff; }
+
+.chapter-body { padding: 10px 20px 18px; }
+
+.concept {
+    padding: 14px 0;
+    border-bottom: 1px solid #e8edf5;
+}
+
+.concept:last-child { border-bottom: none; }
+
+.concept h4 {
+    color: var(--text);
+    margin-bottom: 4px;
+}
+
+.concept p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.play-btn {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--navy);
+    padding: 7px 14px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.play-btn:hover { background: #ffda75; }
+
+.coming {
+    display: inline-block;
+    background: #edf0f5;
+    color: #65748b;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.note {
+    margin-top: 25px;
+    padding: 15px;
+    background: #fff8e5;
+    border: 1px solid #f2dfaa;
+    border-radius: 9px;
+    font-size: 13px;
+    color: #705b20;
+}
+
+footer {
+    background: #0b1b30;
+    color: #bdcce0;
+    text-align: center;
+    padding: 22px;
+    font-size: 13px;
+}
+
+footer a {
+    color: var(--yellow);
+    text-decoration: none;
+}
+
+@media(max-width:650px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    section { padding: 35px 6%; }
+
+    .class-btn {
+        padding: 9px 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <span class="logo-icon">🎓</span>
+        <span>SMART LEARNING LAB</span>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="science.html">Science</a>
+        <a href="maths.html">Maths</a>
+        <a href="computer.html">Computer</a>
+        <a href="ai.html">AI Lab</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero">
+    <div class="tag">LEARN • PLAY • EXPLORE</div>
+    <h1>🔬 Science Games</h1>
+    <p>
+        Explore nature, discover scientific ideas and understand
+        the world through interactive educational games.
+    </p>
+    <a href="index.html" class="back">← Back to Home</a>
+</section>
+
+<section class="class-section">
+    <div class="section-heading">
+        <h2>Choose Your Class</h2>
+        <p>Select your class to explore chapters and games.</p>
+    </div>
+
+    <div class="class-buttons">
+        <button class="class-btn active" onclick="showClass(5)">Class 5</button>
+        <button class="class-btn" onclick="showClass(6)">Class 6</button>
+        <button class="class-btn" onclick="showClass(7)">Class 7</button>
+        <button class="class-btn" onclick="showClass(8)">Class 8</button>
+        <button class="class-btn" onclick="showClass(9)">Class 9</button>
+        <button class="class-btn" onclick="showClass(10)">Class 10</button>
+    </div>
+</section>
+
+<section>
+<div class="content">
+
+<!-- CLASS 5 -->
+<div class="class-content" id="class5">
+    <h2>Class 5 – Science Chapters</h2>
+
+    <details class="chapter" open>
+        <summary>💧 Water and Freshwater</summary>
+        <div class="chapter-body">
+
+            <div class="concept">
+                <h4>Where Can We Find Freshwater?</h4>
+                <p>Discover rivers, lakes, ponds, glaciers and groundwater through fun challenges.</p>
+                <a class="play-btn"
+                   href="games/where-can-we-find-freshwater-smart-learning-lab.html">
+                   ▶ Play Game
+                </a>
+            </div>
+
+            <div class="concept">
+                <h4>Uses of Water</h4>
+                <p>Explore how people, plants and animals use water.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+
+            <div class="concept">
+                <h4>Water Conservation</h4>
+                <p>Learn how to save water at home, school and in our environment.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+
+        </div>
+    </details>
+
+    <details class="chapter">
+        <summary>🌱 Plants and Animals</summary>
+        <div class="chapter-body">
+            <div class="concept">
+                <h4>Living and Non-living Things</h4>
+                <p>Identify the characteristics of living things.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+            <div class="concept">
+                <h4>Habitats</h4>
+                <p>Match plants and animals with their habitats.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+        </div>
+    </details>
+
+    <details class="chapter">
+        <summary>🌍 Our Environment</summary>
+        <div class="chapter-body">
+            <div class="concept">
+                <h4>Air, Water and Soil</h4>
+                <p>Explore the natural resources that support life.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+            <div class="concept">
+                <h4>Reduce, Reuse and Recycle</h4>
+                <p>Learn to make environmentally friendly choices.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+        </div>
+    </details>
+</div>
+
+<!-- CLASS 6 -->
+<div class="class-content" id="class6" hidden>
+    <h2>Class 6 – Science Chapters</h2>
+
+    <details class="chapter" open>
+        <summary>🍎 Food and Nutrition</summary>
+        <div class="chapter-body">
+            <div class="concept">
+                <h4>Components of Food</h4>
+                <p>Discover nutrients and their functions.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+            <div class="concept">
+                <h4>Balanced Diet</h4>
+                <p>Build a healthy and balanced meal.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+        </div>
+    </details>
+
+    <details class="chapter">
+        <summary>🧪 Materials Around Us</summary>
+        <div class="chapter-body">
+            <div class="concept">
+                <h4>Sorting Materials</h4>
+                <p>Classify materials by their properties.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+            <div class="concept">
+                <h4>Separation of Substances</h4>
+                <p>Choose suitable methods to separate mixtures.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+        </div>
+    </details>
+
+    <details class="chapter">
+        <summary>🌿 Living World</summary>
+        <div class="chapter-body">
+            <div class="concept">
+                <h4>Plant and Animal Adaptations</h4>
+                <p>Discover how organisms survive in different environments.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+        </div>
+    </details>
+</div>
+
+<!-- CLASS 7 -->
+<div class="class-content" id="class7" hidden>
+    <h2>Class 7 – Science Chapters</h2>
+
+    <details class="chapter" open>
+        <summary>🌿 Nutrition in Living Organisms</summary>
+        <div class="chapter-body">
+            <div class="concept">
+                <h4>Nutrition in Plants</h4>
+                <p>Explore photosynthesis and plant nutrition.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+            <div class="concept">
+                <h4>Nutrition in Animals</h4>
+                <p>Discover the process of digestion.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+        </div>
+    </details>
+
+    <details class="chapter">
+        <summary>🌡️ Heat and Temperature</summary>
+        <div class="chapter-body">
+            <div class="concept">
+                <h4>Measuring Temperature</h4>
+                <p>Read thermometers and compare temperatures.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+            <div class="concept">
+                <h4>Transfer of Heat</h4>
+                <p>Explore conduction, convection and radiation.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+        </div>
+    </details>
+
+    <details class="chapter">
+        <summary>⏱️ Motion and Time</summary>
+        <div class="chapter-body">
+            <div class="concept">
+                <h4>Speed and Motion</h4>
+                <p>Solve simple motion challenges.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+        </div>
+    </details>
+</div>
+
+<!-- CLASS 8 -->
+<div class="class-content" id="class8" hidden>
+    <h2>Class 8 – Science Chapters</h2>
+
+    <details class="chapter" open>
+        <summary>🦠 Microorganisms</summary>
+        <div class="chapter-body">
+            <div class="concept">
+                <h4>Useful and Harmful Microbes</h4>
+                <p>Identify microorganisms and their roles.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+        </div>
+    </details>
+
+    <details class="chapter">
+        <summary>💪 Force and Pressure</summary>
+        <div class="chapter-body">
+            <div class="concept">
+                <h4>Effects of Force</h4>
+                <p>Explore pushes, pulls and pressure.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+        </div>
+    </details>
+
+    <details class="chapter">
+        <summary>💡 Light and Sound</summary>
+        <div class="chapter-body">
+            <div class="concept">
+                <h4>Reflection of Light</h4>
+                <p>Investigate mirrors and reflections.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+        </div>
+    </details>
+</div>
+
+<!-- CLASS 9 -->
+<div class="class-content" id="class9" hidden>
+    <h2>Class 9 – Science Chapters</h2>
+
+    <details class="chapter" open>
+        <summary>⚛️ Matter</summary>
+        <div class="chapter-body">
+            <div class="concept">
+                <h4>States of Matter</h4>
+                <p>Explore particles and changes of state.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+            <div class="concept">
+                <h4>Mixtures and Separation</h4>
+                <p>Choose methods to separate mixtures.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+        </div>
+    </details>
+
+    <details class="chapter">
+        <summary>🔬 Living Systems</summary>
+        <div class="chapter-body">
+            <div class="concept">
+                <h4>Cells and Tissues</h4>
+                <p>Explore the basic organisation of life.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+        </div>
+    </details>
+
+    <details class="chapter">
+        <summary>🚀 Motion and Force</summary>
+        <div class="chapter-body">
+            <div class="concept">
+                <h4>Motion Graphs</h4>
+                <p>Interpret distance and time information.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+        </div>
+    </details>
+</div>
+
+<!-- CLASS 10 -->
+<div class="class-content" id="class10" hidden>
+    <h2>Class 10 – Science Chapters</h2>
+
+    <details class="chapter" open>
+        <summary>🧪 Chemical Reactions</summary>
+        <div class="chapter-body">
+            <div class="concept">
+                <h4>Types of Chemical Reactions</h4>
+                <p>Identify patterns in chemical changes.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+        </div>
+    </details>
+
+    <details class="chapter">
+        <summary>🫀 Life Processes</summary>
+        <div class="chapter-body">
+            <div class="concept">
+                <h4>Nutrition and Respiration</h4>
+                <p>Explore essential life processes.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+        </div>
+    </details>
+
+    <details class="chapter">
+        <summary>💡 Light and Electricity</summary>
+        <div class="chapter-body">
+            <div class="concept">
+                <h4>Electric Circuits</h4>
+                <p>Solve circuit and electricity challenges.</p>
+                <span class="coming">Coming Soon</span>
+            </div>
+        </div>
+    </details>
+</div>
+
+<div class="note">
+    <strong>Note for teachers:</strong>
+    These are starter topics for the game library, not a verified
+    chapter-by-chapter copy of a specific NCERT textbook edition.
+    We can align them to the textbooks you use.
+</div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+    <p>© <span id="year"></span> Smart Learning Lab. All rights reserved.</p>
+    <p>Gamify Every Lesson! 🎓</p>
+    <p>
+        <a href="index.html">Home</a> |
+        <a href="mailto:smartlearninglab26@gmail.com">Contact Us</a>
+    </p>
+</footer>
+
+<script>
+function showClass(classNumber) {
+
+    document.querySelectorAll(".class-content").forEach(section => {
+        section.hidden = true;
+    });
+
+    document.getElementById("class" + classNumber).hidden = false;
+
+    document.querySelectorAll(".class-btn").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    document.querySelectorAll(".class-btn").forEach(button => {
+        if (button.textContent.trim() === "Class " + classNumber) {
+            button.classList.add("active");
+        }
+    });
+
+}
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
+science
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Smart Learning Lab helps teachers gamify lessons with interactive educational games, classroom activities and AI learning resources.">
 <title>Smart Learning Lab | Gamify Every Lesson!</title>
 
@@ -336,28 +976,28 @@ footer {
             <div class="emoji">🔬</div>
             <h3>Science Games</h3>
             <p>Explore nature, space, the human body, water and scientific discoveries through interactive challenges.</p>
-            <a href="games/where-can-we-find-freshwater-smart-learning-lab.html">Explore Science →</a>
+            <a href="science.html">Explore Science →</a>
         </div>
 
         <div class="card">
             <div class="emoji">🧮</div>
             <h3>Maths Games</h3>
             <p>Make numbers, fractions, geometry, multiplication and problem-solving fun.</p>
-            <a href="mailto:smartlearninglab26@gmail.com?subject=Maths%20Games">Explore Maths →</a>
+            <a href="maths.html">Explore Maths →</a>
         </div>
 
         <div class="card">
             <div class="emoji">💻</div>
             <h3>Computer Games</h3>
             <p>Learn computer fundamentals, coding logic, internet safety and digital skills.</p>
-            <a href="mailto:smartlearninglab26@gmail.com?subject=Computer%20Games">Explore Computers →</a>
+            <a href="computer.html">Explore Computers →</a>
         </div>
 
         <div class="card">
             <div class="emoji">🤖</div>
             <h3>AI Learning Lab</h3>
             <p>Discover artificial intelligence through hands-on experiments and creative activities.</p>
-            <a href="mailto:smartlearninglab26@gmail.com?subject=AI%20Learning">Explore AI →</a>
+            <a href="ai.html">Explore AI →</a>
         </div>
 
     </div>
