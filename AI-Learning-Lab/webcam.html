@@ -151,10 +151,12 @@ header {
 }
 
 #camera-video {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transform: scaleX(-1);
+    transform: none;
     display: none;
 }
 
@@ -179,12 +181,10 @@ header {
 
 #overlay-canvas {
     position: absolute;
-    width: 220px;
-    height: 220px;
-    max-width: 65%;
-    max-height: 90%;
-    right: 12px;
-    bottom: 12px;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
     pointer-events: none;
 }
 
