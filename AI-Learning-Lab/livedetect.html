@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -176,13 +175,6 @@ main {
     z-index: 3;
 }
 
-#video-badge {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    z-index: 4;
-}
-
 .camera-icon {
     font-size: 52px;
     margin-bottom: 10px;
@@ -335,7 +327,8 @@ select {
     margin-top: 15px;
 }
 
-.detection-item {
+.detection-item,
+.det-pill {
     background: #e4f8f1;
     color: #147653;
     border-radius: 20px;
@@ -496,10 +489,18 @@ footer p {
                     </button>
                 </div>
 
-                <button class="btn btn-secondary"
-                        id="refresh-cameras">
-                    ↻ Refresh Cameras
-                </button>
+                <div class="button-row">
+                    <button class="btn btn-secondary"
+                            id="refresh-cameras">
+                        ↻ Refresh Cameras
+                    </button>
+
+                    <button class="btn btn-secondary"
+                            id="toggle-mirror"
+                            type="button">
+                        ⇄ Flip Mirror: Off
+                    </button>
+                </div>
 
                 <div class="status" id="camera-status">
                     Checking available cameras...
@@ -618,15 +619,6 @@ footer p {
 
 <script src="js/app.js"></script>
 <script src="js/detection.js"></script>
-
-<script>
-const threshold = document.getElementById("score-threshold");
-const thresholdValue = document.getElementById("threshold-val");
-
-threshold.addEventListener("input", () => {
-    thresholdValue.textContent = threshold.value + "%";
-});
-</script>
 
 </body>
 </html>
