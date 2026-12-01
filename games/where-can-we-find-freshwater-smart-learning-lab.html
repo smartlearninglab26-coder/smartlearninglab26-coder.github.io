@@ -1,1 +1,2929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Freshwater Explorers – Smart Learning Lab</title>
+  <meta name="description" content="Smart Learning Lab presents an interactive Class 5 Science activity about freshwater sources, with picture-based missions, quizzes, classification challenges, progress saving and a printable certificate.">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #2563eb;
+      --on-primary: #ffffff;
+      --primary-container: #bfdbfe;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c3aed;
+      --on-secondary: #ffffff;
+      --secondary-container: #ece0fa;
+      --on-secondary-container: #381e5c;
+      --tertiary: #0891b2;
+      --tertiary-soft: #cffafe;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+      --on-error-container: #7f1d1d;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --on-positive-container: #14532d;
+      --warning: #d96a00;
+      --warning-container: #ffedd5;
+      --on-warning-container: #7c2d12;
+      --focus: #2563eb;
+
+      /* Data series */
+      --data-1: #2563eb;
+      --data-2: #7c3aed;
+      --data-3: #0891b2;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Nature illustration palette tokens */
+      --scene-sky: #bae6fd;
+      --scene-sky-warm: #fde68a;
+      --scene-sky-dusk: #fed7aa;
+      --scene-cloud: #ffffff;
+      --scene-sun: #fbbf24;
+      --scene-mountain: #64748b;
+      --scene-mountain-dark: #475569;
+      --scene-mountain-violet: #7e6b9c;
+      --scene-snow: #f8fafc;
+      --scene-ice: #a5f3fc;
+      --scene-ice-deep: #38bdf8;
+      --scene-water: #0ea5e9;
+      --scene-water-light: #7dd3fc;
+      --scene-water-deep: #0369a1;
+      --scene-foam: #f0f9ff;
+      --scene-grass: #4ade80;
+      --scene-grass-deep: #16a34a;
+      --scene-leaf: #15803d;
+      --scene-earth: #a16207;
+      --scene-earth-deep: #713f12;
+      --scene-sand: #fcd34d;
+      --scene-rock: #94a3b8;
+      --scene-rock-dark: #475569;
+      --scene-wood: #92400e;
+      --scene-brick: #c2410c;
+      --scene-lotus: #ec4899;
+      --scene-lotus-light: #fbcfe8;
+      --scene-gold: #f59e0b;
+      --scene-gold-light: #fef08a;
+      --scene-pump: #dc2626;
+      --scene-frog: #22c55e;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.85rem, 1.4rem + 1.5vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(37 99 235 / 0.16);
+      --shadow-pink-deep: 0 10px 28px rgb(37 99 235 / 0.24);
+      --shadow-grape: 0 4px 16px rgb(124 58 237 / 0.16);
+      --shadow-grape-deep: 0 10px 28px rgb(124 58 237 / 0.24);
+      --shadow-sky: 0 4px 16px rgb(8 145 178 / 0.18);
+      --shadow-sky-deep: 0 10px 28px rgb(8 145 178 / 0.25);
+      --shadow-gold: 0 6px 22px rgb(245 158 11 / 0.32);
+      --border-control: 2px solid var(--outline);
+      --border-focus: 2px solid var(--primary);
+      --border-error: 2px solid var(--error);
+      --border-positive: 2px solid var(--positive);
+      --focus-ring: 0 0 0 3px var(--background), 0 0 0 6px var(--focus);
+
+      /* Motion */
+      --pop-scale: scale(1.03);
+      --press-scale: scale(0.97);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      color: var(--on-surface);
+      background-color: var(--background);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+
+    /* Smart Learning Lab identity */
+    .site-brandbar {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:12px;
+      padding:10px 4px 2px;
+    }
+    .site-brand-lockup {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:var(--on-surface);
+      text-decoration:none;
+    }
+    .site-brand-mark {
+      width:42px;height:42px;border-radius:14px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,#dbeafe,#cffafe);
+      font-size:24px;
+      box-shadow:0 3px 10px rgba(37,99,235,.12);
+    }
+    .site-brand-name {
+      margin:0;font-size:1.05rem;font-weight:900;
+      letter-spacing:.015em;line-height:1.15;
+    }
+    .site-brand-tagline {
+      margin:3px 0 0;font-size:.72rem;font-weight:700;
+      letter-spacing:.12em;text-transform:uppercase;
+      color:var(--on-surface-variant);
+    }
+    .site-home-link {
+      display:inline-flex;align-items:center;gap:7px;
+      padding:9px 14px;border:1px solid var(--outline-variant);
+      border-radius:999px;background:var(--surface-container-low);
+      color:var(--primary);font-weight:800;text-decoration:none;
+      font-size:.88rem;
+    }
+    .site-home-link:hover {background:var(--primary-container);}
+    .site-footer {
+      margin-top:10px;padding:22px;
+      border:1px solid var(--outline-variant);
+      border-radius:var(--rounded-lg);
+      background:var(--surface-container-low);
+      display:grid;gap:10px;text-align:center;
+    }
+    .site-footer-title {margin:0;font-weight:900;font-size:1rem;color:var(--on-surface);}
+    .site-footer-copy {margin:0;color:var(--on-surface-variant);font-size:.9rem;}
+    .site-footer-links {
+      display:flex;justify-content:center;flex-wrap:wrap;
+      gap:8px 18px;font-size:.88rem;font-weight:700;
+    }
+    .site-footer a {color:var(--primary);text-decoration:none;}
+    .site-footer a:hover {text-decoration:underline;}
+    .site-footer-note {font-size:.76rem;color:var(--on-surface-variant);}
+    @media (max-width:600px) {
+      .site-brandbar {align-items:flex-start;}
+      .site-home-link {font-size:.8rem;padding:8px 11px;}
+      .site-footer {padding:17px 12px;}
+    }
+
+    /* Header & Explorer HUD */
+    .top-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-sky);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .brand-drop {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      min-height: 44px;
+    }
+
+    .stat-pill--badge {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    /* Stage Stepper */
+    .stage-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-grape);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .stage-pill:hover {
+      transform: var(--pop-scale);
+    }
+
+    .stage-pill:active {
+      transform: var(--press-scale);
+    }
+
+    .stage-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .stage-pill.is-done:not(.is-active) {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    /* Typography helpers */
+    .display {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--on-surface);
+    }
+
+    .display em, .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .kicker {
+      margin: 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+    }
+
+    .prose-lead {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+    }
+
+    /* Cards & Surfaces */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-sky);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .card-interactive {
+      cursor: pointer;
+      text-align: left;
+      border: none;
+      width: 100%;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .card-interactive:hover {
+      transform: var(--lift);
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .card-interactive.is-selected {
+      box-shadow: var(--shadow-pink-deep), var(--focus-ring);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: var(--press-scale); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-quiet {
+      background: var(--surface-container);
+      color: var(--primary);
+      box-shadow: none;
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .tag--done {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    /* Grids */
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .missions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Container query adaptation inside spotlight & picture cards */
+    .card-wrapper { container-type: inline-size; }
+    .spotlight-inner {
+      display: grid;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    @container (min-width: 580px) {
+      .spotlight-inner {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      }
+    }
+
+    /* Illustration Frames */
+    .scene-frame {
+      width: 100%;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--scene-sky);
+      box-shadow: var(--shadow-sky);
+      line-height: 0;
+    }
+
+    .scene-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Lollipop Progress Bar */
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      padding: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-bounce);
+      min-width: 10px;
+    }
+
+    /* Multiple choice options */
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 50px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 0 0 2px var(--outline-variant);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+      box-shadow: 0 0 0 2px var(--secondary);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.is-correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      box-shadow: 0 0 0 2px var(--positive);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      box-shadow: 0 0 0 2px var(--error);
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.875rem;
+      flex-shrink: 0;
+    }
+
+    /* Input form (Level 3) */
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    .field-group {
+      flex: 1 1 220px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .pill-input {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: var(--border-control);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .pill-input:focus {
+      outline: none;
+      background: var(--surface-container-low);
+      box-shadow: var(--focus-ring);
+    }
+
+    .pill-input.is-error {
+      background: var(--error-container);
+      box-shadow: 0 0 0 2px var(--error);
+    }
+
+    .pill-input.is-success {
+      background: var(--positive-container);
+      box-shadow: 0 0 0 2px var(--positive);
+    }
+
+    /* Feedback & Hint callouts */
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      animation: popIn var(--dur-short) var(--ease-bounce);
+    }
+
+    .feedback-box--success {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .feedback-box--error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .feedback-box--hint {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    .feedback-title {
+      margin: 0;
+      font-weight: 800;
+      font-size: var(--subhead-size);
+    }
+
+    .feedback-text {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    /* Final Challenge Mystery Slots & Word Bank */
+    .mystery-slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .mystery-slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .mystery-slot:hover { transform: var(--pop-scale); }
+
+    .mystery-slot.is-current {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .mystery-slot.is-solved {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    .word-bank {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .bank-chip {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 0 2px var(--outline-variant);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .bank-chip:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background: var(--secondary-container);
+      box-shadow: 0 0 0 2px var(--secondary);
+    }
+
+    .bank-chip.is-correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      box-shadow: 0 0 0 2px var(--positive);
+    }
+
+    .bank-chip.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      box-shadow: 0 0 0 2px var(--error);
+    }
+
+    /* End Screen Celebration */
+    .celebration-stage {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-pink-deep);
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .celebration-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge-showcase {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .closing-banner {
+      background: var(--tertiary-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+    }
+
+    .score-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .key-figure {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.35rem);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .star-burst-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .confetti-star {
+      position: absolute;
+      opacity: 0.75;
+      animation: floatSparkle 1.8s var(--ease-out) forwards;
+    }
+
+    /* Section Header Bar */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Animations */
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(8px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes floatSparkle {
+      0% { opacity: 0; transform: translateY(18px) scale(0.5) rotate(0deg); }
+      50% { opacity: 0.9; }
+      100% { opacity: 0.75; transform: translateY(-10px) scale(1) rotate(18deg); }
+    }
+
+    .animate-in {
+      animation: popIn var(--dur-long) var(--ease-bounce);
+    }
+
+    @media (max-width: 780px) {
+      .welcome-grid,
+      .quiz-layout,
+      .celebration-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .hero-panel,
+      .celebration-stage {
+        padding: var(--space-lg);
+      }
+      .word-bank {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .teacher-panel {
+      background: linear-gradient(135deg, #eff6ff, #ecfeff);
+      border: 1px solid #bae6fd;
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .teacher-facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-sm);
+    }
+    .teacher-fact { background: rgba(255,255,255,.8); border-radius: 12px; padding: 12px 14px; }
+    .science-note {
+      background: var(--tertiary-soft); border-left: 4px solid var(--tertiary);
+      border-radius: 10px; padding: 12px 16px; color: var(--on-surface);
+    }
+    .certificate-actions { display:flex; flex-wrap:wrap; gap:var(--space-sm); }
+
+    /* Freshwater Sort Lab */
+    .sort-question-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:var(--space-md)}
+    .sort-question{background:var(--surface-container-low);border-radius:var(--rounded);padding:var(--space-lg);box-shadow:var(--shadow-sky);display:grid;gap:var(--space-sm)}
+    .sort-choice{min-height:46px;border:2px solid var(--outline-variant);border-radius:14px;padding:10px 14px;background:var(--surface-container);color:var(--on-surface);font-weight:700;cursor:pointer;text-align:left}
+    .sort-choice:hover:not(:disabled){border-color:var(--primary);background:var(--primary-container)}
+    .sort-choice:disabled{cursor:default;opacity:.88}
+    .sort-choice.is-correct{border-color:var(--positive);background:var(--positive-container);color:var(--on-positive-container)}
+    .sort-choice.is-wrong{border-color:var(--error);background:var(--error-container);color:var(--on-error-container)}
+    .sort-feedback{min-height:26px;font-size:.9rem;font-weight:700;color:var(--on-surface-variant)}
+
+    @media print {
+      body { background:#fff !important; }
+      .top-hud, .stage-nav, #main-stage > :not(.certificate-print-area) { display:none !important; }
+      .certificate-print-area { display:block !important; box-shadow:none !important; border:3px double #2563eb !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Smart Learning Lab site identity -->
+    <div class="site-brandbar">
+      <a class="site-brand-lockup" href="https://smartlearninglab26-coder.github.io/" aria-label="Smart Learning Lab home">
+        <span class="site-brand-mark" aria-hidden="true">🎓</span>
+        <span>
+          <span class="site-brand-name">SMART LEARNING LAB</span>
+          <span class="site-brand-tagline">Learn • Play • Explore</span>
+        </span>
+      </a>
+      <a class="site-home-link" href="https://smartlearninglab26-coder.github.io/">← Back to Website</a>
+    </div>
+
+    <!-- Top HUD -->
+    <header class="top-hud">
+      <div class="brand-group">
+        <div class="brand-drop" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M14 3C14 3 6 12.2 6 17.5C6 21.9 9.6 25 14 25C18.4 25 22 21.9 22 17.5C22 12.2 14 3 14 3Z" fill="var(--scene-water)" stroke="var(--scene-water-deep)" stroke-width="2"/>
+            <path d="M10.5 18.5C10.5 20.4 11.9 21.8 13.8 22" stroke="var(--scene-foam)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <p class="brand-sub">Class 5 Science · Where Can We Find Freshwater?</p>
+          <h1 class="brand-title">Freshwater Explorers – Find the Water!</h1>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <div class="stat-pill" id="hud-score-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--scene-gold)" aria-hidden="true">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+          </svg>
+          <span id="hud-score-text">Score: 0</span>
+        </div>
+        <div class="stat-pill stat-pill--badge hidden" id="hud-badge-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--scene-gold)" aria-hidden="true">
+            <circle cx="12" cy="9" r="6" stroke="var(--on-warning-container)" stroke-width="1.8"/>
+            <path d="M9 14.5L7 22l5-2.5L17 22l-2-7.5" fill="var(--primary)"/>
+          </svg>
+          <span>Freshwater Champion!</span>
+        </div>
+        <button type="button" class="btn btn-quiet" id="hud-restart-btn" onclick="handleRestartRequest(this)">Restart</button>
+      </div>
+    </header>
+
+    <!-- Stage Navigation Stepper -->
+    <nav class="stage-nav" aria-label="Game levels">
+      <button type="button" class="stage-pill is-active" id="nav-welcome" onclick="goToScreen('welcome')">Welcome</button>
+      <button type="button" class="stage-pill" id="nav-level1" onclick="goToScreen('level1')">1. Look &amp; Identify</button>
+      <button type="button" class="stage-pill" id="nav-level2" onclick="goToScreen('level2')">2. Name the Source</button>
+      <button type="button" class="stage-pill" id="nav-level3" onclick="goToScreen('level3')">3. Type the Name</button>
+      <button type="button" class="stage-pill" id="nav-challenge" onclick="goToScreen('challenge')">Final Challenge</button>
+      <button type="button" class="stage-pill" id="nav-sortlab" onclick="goToScreen('sortlab')">Sort Lab</button>
+      <button type="button" class="stage-pill" id="nav-end" onclick="goToScreen('end')">Results</button>
+    </nav>
+
+    <!-- Main Stage Container -->
+    <main id="main-stage"></main>
+
+    <!-- Smart Learning Lab footer and contact information -->
+    <footer class="site-footer">
+      <p class="site-footer-title">🎓 SMART LEARNING LAB</p>
+      <p class="site-footer-copy">Making learning interactive, creative and fun through educational games and classroom activities.</p>
+      <div class="site-footer-links">
+        <a href="https://smartlearninglab26-coder.github.io/">Home</a>
+        <a href="https://smartlearninglab26-coder.github.io/#games">Explore Games</a>
+        <a href="mailto:smartlearninglab26@gmail.com">Contact Smart Learning Lab</a>
+      </div>
+      <p class="site-footer-note">© 2026 Smart Learning Lab · Learn • Play • Explore</p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. CURRICULUM DATA (8 Freshwater Sources + 5 Mystery Challenge Scenes)
+    // =========================================================================
+    const FRESHWATER_SOURCES = [
+      {
+        id: `rivers`,
+        name: `Rivers`,
+        accepted: [`river`, `rivers`],
+        category: `Flowing Surface Water`,
+        shortDesc: `Long, wide streams of moving freshwater that flow across the land.`,
+        whereFound: `Often begin high up in the mountains and flow downhill to meet a sea or ocean.`,
+        visualClue: `Look for a wide, winding ribbon of blue water curving through valleys, plains, or hills.`,
+        scienceFact: `Rivers follow the slope of the land from higher ground to lower ground. They support fish, turtles, plants, and nearby towns and farms.`,
+        hint: `It starts high in the mountains and winds like a wide blue ribbon all the way toward the sea.`,
+        wordMask: `R _ _ _ _ s`
+      },
+      {
+        id: `lakes`,
+        name: `Lakes`,
+        accepted: [`lake`, `lakes`],
+        category: `Still Surface Water`,
+        shortDesc: `Large, deep bodies of still freshwater surrounded by land on all sides.`,
+        whereFound: `Found in natural hollows, valleys, and near hills or mountains.`,
+        visualClue: `Look for a big, wide stretch of calm blue water with land, hills, or trees all around it.`,
+        scienceFact: `Unlike flowing rivers, lake water stays mostly still in one big basin. Birds, fish, and floating plants thrive in clean freshwater lakes.`,
+        hint: `It is much bigger and deeper than a pond, and its calm water is surrounded by land on every side.`,
+        wordMask: `L _ _ _ s`
+      },
+      {
+        id: `ponds`,
+        name: `Ponds`,
+        accepted: [`pond`, `ponds`],
+        category: `Freshwater Habitat`,
+        shortDesc: `Small, shallow pools of still freshwater filled by rain or nearby streams.`,
+        whereFound: `Common near villages, fields, parks, and even school grounds.`,
+        visualClue: `Look for a small cozy pool with tall reeds, lily pads, lotus flowers, or a frog sitting on a leaf.`,
+        scienceFact: `In Grade 5 Science, Afreen and Jyoti spot tiny fish swimming and a frog on a lotus leaf in the pond near their school!`,
+        hint: `It is smaller and shallower than a lake—frogs, dragonflies, reeds, and water lilies love to live here.`,
+        wordMask: `P _ _ _ s`
+      },
+      {
+        id: `streams`,
+        name: `Streams`,
+        accepted: [`stream`, `streams`, `brook`, `creek`],
+        category: `Flowing Surface Water`,
+        shortDesc: `Narrow, shallow channels of clear flowing water moving over stones and pebbles.`,
+        whereFound: `Winding through forests, green meadows, and rocky hillsides.`,
+        visualClue: `Look for a narrow strip of bubbling clear water flowing past mossy stones and forest trees.`,
+        scienceFact: `Small streams from hills and forests join together as tributaries to grow into mighty rivers!`,
+        hint: `It is narrower and shallower than a river, gently trickling over pebbles through woods or hills.`,
+        wordMask: `S _ _ _ _ _ s`
+      },
+      {
+        id: `springs`,
+        name: `Springs`,
+        accepted: [`spring`, `springs`, `natural spring`],
+        category: `Emerging Groundwater`,
+        shortDesc: `Places where underground freshwater naturally bubbles or flows out onto the ground.`,
+        whereFound: `At the foot of rocky hills, mountains, or mossy cliff sides.`,
+        visualClue: `Look for clear water gushing or bubbling straight out of rocks or a hillside into a fresh pool.`,
+        scienceFact: `Rainwater that soaked deep into the ground can travel through rock cracks and pop back out into sunlight as a natural spring!`,
+        hint: `Water stored underground finds a crack in a rocky hillside and naturally bubbles right out to the surface.`,
+        wordMask: `S _ _ _ _ _ s`
+      },
+      {
+        id: `glaciers`,
+        name: `Glaciers`,
+        accepted: [`glacier`, `glaciers`, `ice river`],
+        category: `Frozen Freshwater`,
+        shortDesc: `Huge, slow-moving rivers of thick ice and packed snow high in cold mountains.`,
+        whereFound: `High up in icy mountain ranges where snow stays frozen all year.`,
+        visualClue: `Look for giant white and icy-blue frozen snowfields creeping down between rocky mountain peaks.`,
+        scienceFact: `Water exists as solid ice and snow in glaciers! When warm sunlight melts the edge of a glacier, it feeds freshwater rivers below.`,
+        hint: `This solid form of freshwater looks like a giant frozen river of thick blue-white ice between snowy peaks.`,
+        wordMask: `G _ _ _ _ _ _ _ `
+      },
+      {
+        id: `waterfalls`,
+        name: `Waterfalls`,
+        accepted: [`waterfall`, `waterfalls`, `falls`],
+        category: `Feature of Flowing Water`,
+        shortDesc: `A place where flowing river or stream water drops over a steep rock edge.`,
+        whereFound: `Along mountain rivers and hilly streams where the land drops sharply.`,
+        visualClue: `Look for white-blue water pouring straight down the face of a steep rock cliff with splashy mist at the bottom.`,
+        scienceFact: `A waterfall is not a separate water source. It is a feature of a river or stream: flowing freshwater drops over a steep rock edge and continues downstream.` ,
+        hint: `A river drops straight down over a high rocky cliff, making white foam and mist at the bottom.`,
+        wordMask: `W _ _ _ _ _ _ _ _ s`
+      },
+      {
+        id: `groundwater`,
+        name: `Groundwater`,
+        accepted: [`groundwater`, `ground water`, `underground water`, `well`, `wells`, `handpump`, `hand pump`, `handpumps`, `well and handpump`],
+        category: `Underground Freshwater`,
+        shortDesc: `Freshwater soaked into soil and stored deep underground between rocks—drawn using wells and handpumps.`,
+        whereFound: `Deep beneath open soil, gardens, and fields; reached by digging wells, tube wells, and handpumps.`,
+        visualClue: `Look for a brick well with a bucket or a red handpump drawing blue water from deep underground soil layers.`,
+        scienceFact: `Open soil and trees let rainwater sink underground to recharge groundwater. Cemented roads block rainwater from soaking in!`,
+        hint: `Rainwater sinks deep beneath the soil and rocks, and people pump it up with a well or a handpump.`,
+        wordMask: `G _ _ _ _ _ _ _ _ _ _`
+      }
+    ];
+
+    const MYSTERY_CHALLENGES = [
+      {
+        id: `m1`,
+        sourceId: `glaciers`,
+        title: `Mystery Picture 1`,
+        clue: `High above the clouds, this solid frozen freshwater creeps slowly down a steep mountain valley.`
+      },
+      {
+        id: `m2`,
+        sourceId: `groundwater`,
+        title: `Mystery Picture 2`,
+        clue: `Rainwater soaked past green grass and soil layers—now a handpump pipe reaches deep down to lift it up!`
+      },
+      {
+        id: `m3`,
+        sourceId: `waterfalls`,
+        title: `Mystery Picture 3`,
+        clue: `Two rocky steps make this mountain stream plunge straight down into swirling white foam.`
+      },
+      {
+        id: `m4`,
+        sourceId: `ponds`,
+        title: `Mystery Picture 4`,
+        clue: `A calm little village pool ringed with stones, tall reeds, and floating pink water lilies.`
+      },
+      {
+        id: `m5`,
+        sourceId: `springs`,
+        title: `Mystery Picture 5`,
+        clue: `Bubbles of fresh, clear water push straight up from beneath mossy meadow rocks!`
+      }
+    ];
+
+    // Fixed quiz orders (varied from gallery order so students think carefully!)
+    const LEVEL2_ORDER = [`waterfalls`, `ponds`, `groundwater`, `glaciers`, `rivers`, `springs`, `lakes`, `streams`];
+    const LEVEL3_ORDER = [`lakes`, `streams`, `rivers`, `ponds`, `springs`, `waterfalls`, `glaciers`, `groundwater`];
+
+
+    // Bonus mission: classify freshwater by where it is stored.
+    const SORT_LAB_QUESTIONS = [
+      {id:'river',label:'River',emoji:'🏞️',answer:'surface',fact:'A river is flowing freshwater found on the land surface.'},
+      {id:'lake',label:'Lake',emoji:'🌊',answer:'surface',fact:'A freshwater lake is surrounded by land.'},
+      {id:'pond',label:'Pond',emoji:'🪷',answer:'surface',fact:'A pond is a small, usually shallow body of still freshwater.'},
+      {id:'well',label:'Well water',emoji:'🪣',answer:'underground',fact:'A well brings groundwater stored below the ground to the surface.'},
+      {id:'spring',label:'Natural spring',emoji:'💧',answer:'underground',fact:'A spring is groundwater that naturally emerges at the land surface.'},
+      {id:'glacier',label:'Glacier',emoji:'🏔️',answer:'frozen',fact:'A glacier stores freshwater as ice in cold mountain regions.'}
+    ];
+    const SORT_LAB_CATEGORIES = [
+      {id:'surface',label:'Surface water'},
+      {id:'underground',label:'Underground water'},
+      {id:'frozen',label:'Frozen freshwater'}
+    ];
+
+    // =========================================================================
+    // 2. GAME STATE
+    // =========================================================================
+    let gameState = {
+      screen: `welcome`,
+      exploredIds: [],
+      selectedGalleryId: `rivers`,
+      score: 0,
+      // Level 2
+      level2Index: 0,
+      level2Results: {}, // { [sourceId]: { attempts: number, solved: boolean, points: number } }
+      level2HintOpen: false,
+      level2Feedback: null,
+      // Level 3
+      level3Index: 0,
+      level3Results: {}, // { [sourceId]: { attempts: number, solved: boolean, points: number, usedLetterClue: boolean } }
+      level3HintOpen: false,
+      level3LetterClue: false,
+      level3Feedback: null,
+      // Final Challenge
+      challengeIndex: 0,
+      challengeSolved: {}, // { [mysteryId]: { attempts: number, solved: boolean, points: number } }
+      challengeHintOpen: false,
+      challengeFeedback: null,
+      badgeUnlocked: false,
+      sortLabResults: {}
+    };
+
+    function getSourceById(id) {
+      return FRESHWATER_SOURCES.find(function (s) { return s.id === id; }) || FRESHWATER_SOURCES[0];
+    }
+
+    // =========================================================================
+    // 3. STATE PERSISTENCE (localStorage for GitHub Pages + optional host API)
+    // =========================================================================
+    const GAME_STORAGE_KEY = 'smartLearningLab.freshwaterExplorers.v1';
+
+    async function saveGameState() {
+      const snapshot = {
+        screen: gameState.screen, exploredIds: gameState.exploredIds,
+        selectedGalleryId: gameState.selectedGalleryId, score: gameState.score,
+        level2Index: gameState.level2Index, level2Results: gameState.level2Results,
+        level3Index: gameState.level3Index, level3Results: gameState.level3Results,
+        challengeIndex: gameState.challengeIndex, challengeSolved: gameState.challengeSolved,
+        badgeUnlocked: gameState.badgeUnlocked,
+        sortLabResults: gameState.sortLabResults
+      };
+      try { localStorage.setItem(GAME_STORAGE_KEY, JSON.stringify(snapshot)); } catch (e) { /* Private browsing or storage disabled */ }
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(snapshot);
+        }
+      } catch (e) { /* Standalone browser mode */ }
+    }
+
+    async function loadGameState() {
+      let saved = null;
+      try {
+        const raw = localStorage.getItem(GAME_STORAGE_KEY);
+        if (raw) saved = JSON.parse(raw);
+      } catch (e) { saved = null; }
+      if (!saved) {
+        try {
+          if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+            saved = await window.notebookAppApi.getAppState();
+          }
+        } catch (e) { saved = null; }
+      }
+      if (!saved || typeof saved !== 'object') return;
+      if (typeof saved.screen === 'string' && ['welcome','level1','level2','level3','challenge','end'].includes(saved.screen)) gameState.screen = saved.screen;
+      if (Array.isArray(saved.exploredIds)) gameState.exploredIds = saved.exploredIds.filter(id => FRESHWATER_SOURCES.some(src => src.id === id));
+      if (typeof saved.selectedGalleryId === 'string' && FRESHWATER_SOURCES.some(src => src.id === saved.selectedGalleryId)) gameState.selectedGalleryId = saved.selectedGalleryId;
+      if (typeof saved.score === 'number' && Number.isFinite(saved.score)) gameState.score = Math.max(0, saved.score);
+      if (Number.isInteger(saved.level2Index)) gameState.level2Index = Math.max(0, Math.min(7, saved.level2Index));
+      if (saved.level2Results && typeof saved.level2Results === 'object') gameState.level2Results = saved.level2Results;
+      if (Number.isInteger(saved.level3Index)) gameState.level3Index = Math.max(0, Math.min(7, saved.level3Index));
+      if (saved.level3Results && typeof saved.level3Results === 'object') gameState.level3Results = saved.level3Results;
+      if (Number.isInteger(saved.challengeIndex)) gameState.challengeIndex = Math.max(0, Math.min(4, saved.challengeIndex));
+      if (saved.challengeSolved && typeof saved.challengeSolved === 'object') gameState.challengeSolved = saved.challengeSolved;
+      if (typeof saved.badgeUnlocked === 'boolean') gameState.badgeUnlocked = saved.badgeUnlocked;
+      if (saved.sortLabResults && typeof saved.sortLabResults === 'object') gameState.sortLabResults = saved.sortLabResults;
+    }
+
+    // =========================================================================
+    // 4. NATURE-THEMED VECTOR ILLUSTRATIONS (All colors via CSS var tokens)
+    // =========================================================================
+    function renderPanoramaSvg() {
+      return `
+        <svg viewBox="0 0 460 280" role="img" aria-label="Scenic nature landscape showing mountains, clouds, waterfall, river, lake, pond, and well">
+          <!-- Sky & Sun -->
+          <rect width="460" height="280" fill="var(--scene-sky)"/>
+          <circle cx="385" cy="52" r="28" fill="var(--scene-sun)"/>
+          <!-- Fluffy Clouds -->
+          <g fill="var(--scene-cloud)">
+            <ellipse cx="95" cy="48" rx="34" ry="16"/>
+            <ellipse cx="118" cy="42" rx="22" ry="14"/>
+            <ellipse cx="75" cy="52" rx="18" ry="12"/>
+            <ellipse cx="265" cy="36" rx="28" ry="13"/>
+            <ellipse cx="285" cy="32" rx="18" ry="11"/>
+          </g>
+          <!-- Distant Snowy Mountains -->
+          <polygon points="0,175 75,65 155,175" fill="var(--scene-mountain-dark)"/>
+          <polygon points="75,65 103,106 86,102 75,114 64,102 47,106" fill="var(--scene-snow)"/>
+          <polygon points="105,175 195,50 285,175" fill="var(--scene-mountain)"/>
+          <polygon points="195,50 229,98 210,93 195,108 180,93 161,98" fill="var(--scene-snow)"/>
+          <polygon points="240,175 335,78 430,175" fill="var(--scene-mountain-violet)"/>
+          <polygon points="335,78 360,110 344,107 335,118 325,107 310,110" fill="var(--scene-snow)"/>
+          <!-- Glacier tongue & Waterfall -->
+          <path d="M188,92 Q196,125 182,155 L206,155 Q214,125 204,92 Z" fill="var(--scene-ice)"/>
+          <rect x="190" y="152" width="14" height="32" rx="4" fill="var(--scene-water-light)"/>
+          <ellipse cx="197" cy="184" rx="16" ry="5" fill="var(--scene-foam)"/>
+          <!-- Green Hills & Plains -->
+          <path d="M0,165 Q120,145 240,168 T460,158 L460,280 L0,280 Z" fill="var(--scene-grass)"/>
+          <path d="M0,200 Q150,185 300,205 T460,195 L460,280 L0,280 Z" fill="var(--scene-grass-deep)"/>
+          <!-- Winding River into Calm Lake -->
+          <path d="M196,184 Q175,205 225,218 T290,248 L345,248 Q290,214 250,205 T205,184 Z" fill="var(--scene-water)"/>
+          <ellipse cx="355" cy="242" rx="88" ry="26" fill="var(--scene-water-deep)"/>
+          <ellipse cx="355" cy="240" rx="80" ry="20" fill="var(--scene-water)"/>
+          <path d="M320,238 Q340,235 360,239" stroke="var(--scene-foam)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <!-- Little Pond with Lotus -->
+          <ellipse cx="95" cy="235" rx="46" ry="18" fill="var(--scene-water)"/>
+          <ellipse cx="86" cy="234" rx="10" ry="4" fill="var(--scene-grass)"/>
+          <circle cx="86" cy="231" r="4" fill="var(--scene-lotus)"/>
+          <!-- Pine Trees -->
+          <g fill="var(--scene-leaf)">
+            <polygon points="36,195 48,162 60,195"/>
+            <polygon points="56,198 66,170 76,198"/>
+            <polygon points="415,190 427,156 439,190"/>
+          </g>
+          <!-- Village Well on Left -->
+          <rect x="24" y="220" width="24" height="16" rx="3" fill="var(--scene-brick)"/>
+          <rect x="22" y="217" width="28" height="4" rx="2" fill="var(--scene-rock)"/>
+          <path d="M27,217 L27,203 L45,203 L45,217" stroke="var(--scene-wood)" stroke-width="2.5" fill="none"/>
+          <polygon points="21,204 36,194 51,204" fill="var(--scene-earth)"/>
+        </svg>
+      `;
+    }
+
+    function renderTeaspoonComparisonSvg() {
+      return `
+        <div>
+          <svg viewBox="0 0 340 130" role="img" aria-label="A 200 millilitre glass represents all Earth's water; 5 millilitres represents the 2.5 percent that is freshwater">
+            <rect width="340" height="130" rx="16" fill="var(--surface-container)"/>
+            <path d="M38,24 L46,104 L104,104 L112,24 Z" fill="var(--scene-sky)" stroke="var(--scene-mountain-dark)" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M41,38 L46,104 L104,104 L109,38 Z" fill="var(--scene-water)"/>
+            <ellipse cx="75" cy="38" rx="34" ry="5" fill="var(--scene-water-light)"/>
+            <text x="75" y="75" text-anchor="middle" fill="white" font-family="DM Sans, sans-serif" font-weight="800" font-size="13">200 ml</text>
+            <text x="75" y="120" text-anchor="middle" fill="var(--on-surface)" font-family="DM Sans, sans-serif" font-weight="700" font-size="11">All Earth's water</text>
+            <path d="M134,64 L172,64" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M164,57 L173,64 L164,71" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="228" cy="64" rx="28" ry="15" fill="var(--scene-rock)" stroke="var(--scene-mountain-dark)" stroke-width="2"/>
+            <ellipse cx="228" cy="64" rx="21" ry="10" fill="var(--scene-water-light)"/>
+            <rect x="255" y="61" width="52" height="6" rx="3" fill="var(--scene-rock)" stroke="var(--scene-mountain-dark)" stroke-width="1.5"/>
+            <text x="248" y="34" text-anchor="middle" fill="var(--primary)" font-family="DM Sans, sans-serif" font-weight="800" font-size="13">5 ml (2.5%)</text>
+            <text x="248" y="106" text-anchor="middle" fill="var(--on-surface)" font-family="DM Sans, sans-serif" font-weight="700" font-size="11">Freshwater</text>
+          </svg>
+          <p class="science-note" style="margin:8px 0 0; font-size:.9rem;">About 2.5% of Earth's water is freshwater. Most of it is frozen in glaciers and ice caps or stored underground. Only a very small amount is found in lakes and rivers. This picture compares total water with freshwater; it does <strong>not</strong> show how much is ready for us to use.</p>
+        </div>
+      `;
+    }
+
+    function renderSourceSvg(id, isMystery) {
+      if (id === `rivers` && !isMystery) {
+        return `
+          <svg viewBox="0 0 400 240" role="img" aria-label="Illustration of a winding freshwater river flowing from mountains across green land">
+            <rect width="400" height="240" fill="var(--scene-sky)"/>
+            <circle cx="330" cy="46" r="22" fill="var(--scene-sun)"/>
+            <g fill="var(--scene-cloud)">
+              <ellipse cx="82" cy="44" rx="30" ry="14"/>
+              <ellipse cx="104" cy="39" rx="20" ry="12"/>
+              <ellipse cx="230" cy="34" rx="24" ry="11"/>
+            </g>
+            <!-- Mountains -->
+            <polygon points="0,125 65,45 140,125" fill="var(--scene-mountain-dark)"/>
+            <polygon points="95,125 185,38 275,125" fill="var(--scene-mountain)"/>
+            <polygon points="225,125 320,52 400,125" fill="var(--scene-mountain-violet)"/>
+            <polygon points="185,38 212,68 197,65 185,76 173,65 158,68" fill="var(--scene-snow)"/>
+            <!-- Green Plains -->
+            <rect x="0" y="115" width="400" height="125" fill="var(--scene-grass)"/>
+            <path d="M0,165 Q180,145 400,175 L400,240 L0,240 Z" fill="var(--scene-grass-deep)"/>
+            <!-- Wide S-curve River -->
+            <path d="M180,115 Q240,140 165,168 T220,240 L315,240 Q245,190 250,165 T202,115 Z" fill="var(--scene-water-deep)"/>
+            <path d="M184,115 Q242,140 172,168 T232,240 L300,240 Q235,190 242,165 T198,115 Z" fill="var(--scene-water)"/>
+            <!-- Flow lines -->
+            <path d="M196,136 Q210,145 198,156" stroke="var(--scene-foam)" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M210,185 Q225,198 242,216" stroke="var(--scene-foam)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <path d="M250,214 Q260,224 272,233" stroke="var(--scene-water-light)" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <!-- Riverbank Rocks & Trees -->
+            <ellipse cx="145" cy="182" rx="12" ry="6" fill="var(--scene-rock)"/>
+            <ellipse cx="295" cy="196" rx="14" ry="7" fill="var(--scene-rock-dark)"/>
+            <polygon points="48,175 64,125 80,175" fill="var(--scene-leaf)"/>
+            <rect x="61" y="175" width="6" height="14" fill="var(--scene-wood)"/>
+            <polygon points="338,168 354,118 370,168" fill="var(--scene-leaf)"/>
+            <rect x="351" y="168" width="6" height="14" fill="var(--scene-wood)"/>
+          </svg>
+        `;
+      }
+
+      if (id === `lakes` && !isMystery) {
+        return `
+          <svg viewBox="0 0 400 240" role="img" aria-label="Illustration of a large calm freshwater lake surrounded by green hills and mountains">
+            <rect width="400" height="240" fill="var(--scene-sky)"/>
+            <g fill="var(--scene-cloud)">
+              <ellipse cx="110" cy="42" rx="34" ry="14"/>
+              <ellipse cx="136" cy="36" rx="22" ry="11"/>
+              <ellipse cx="305" cy="48" rx="28" ry="12"/>
+            </g>
+            <!-- Distant Mountain Ring -->
+            <polygon points="0,122 85,55 180,122" fill="var(--scene-mountain-violet)"/>
+            <polygon points="140,122 235,44 330,122" fill="var(--scene-mountain)"/>
+            <polygon points="275,122 355,62 400,122" fill="var(--scene-mountain-dark)"/>
+            <!-- Surrounding Land Bowl -->
+            <path d="M0,115 Q200,104 400,115 L400,240 L0,240 Z" fill="var(--scene-grass-deep)"/>
+            <!-- Huge Calm Lake Basin -->
+            <ellipse cx="200" cy="175" rx="176" ry="52" fill="var(--scene-sand)"/>
+            <ellipse cx="200" cy="174" rx="168" ry="47" fill="var(--scene-water-deep)"/>
+            <ellipse cx="200" cy="171" rx="158" ry="41" fill="var(--scene-water)"/>
+            <!-- Mirror reflection & Calm ripples -->
+            <ellipse cx="200" cy="158" rx="75" ry="12" fill="var(--scene-water-light)"/>
+            <path d="M125,180 L175,180 M220,188 L268,188 M160,196 L205,196" stroke="var(--scene-foam)" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Cute Duck -->
+            <ellipse cx="145" cy="172" rx="11" ry="6" fill="var(--scene-cloud)"/>
+            <circle cx="153" cy="164" r="5" fill="var(--scene-cloud)"/>
+            <polygon points="157,163 163,165 157,167" fill="var(--scene-gold)"/>
+            <!-- Shore Pine Trees -->
+            <g fill="var(--scene-leaf)">
+              <polygon points="16,138 28,96 40,138"/>
+              <polygon points="36,144 48,104 60,144"/>
+              <polygon points="344,142 356,100 368,142"/>
+              <polygon points="366,136 378,94 390,136"/>
+            </g>
+          </svg>
+        `;
+      }
+
+      if (id === `ponds` && !isMystery) {
+        return `
+          <svg viewBox="0 0 400 240" role="img" aria-label="Illustration of a small shallow pond with cattail reeds, lotus flowers, and a frog on a lily pad">
+            <rect width="400" height="240" fill="var(--scene-sky)"/>
+            <circle cx="62" cy="46" r="22" fill="var(--scene-sun)"/>
+            <g fill="var(--scene-cloud)">
+              <ellipse cx="280" cy="45" rx="34" ry="14"/>
+              <ellipse cx="305" cy="40" rx="20" ry="11"/>
+            </g>
+            <!-- Soft Meadow -->
+            <path d="M0,105 Q200,88 400,108 L400,240 L0,240 Z" fill="var(--scene-grass)"/>
+            <path d="M0,145 Q200,135 400,150 L400,240 L0,240 Z" fill="var(--scene-grass-deep)"/>
+            <!-- Small Cozy Pond -->
+            <ellipse cx="200" cy="176" rx="126" ry="44" fill="var(--scene-earth)"/>
+            <ellipse cx="200" cy="176" rx="118" ry="39" fill="var(--scene-water)"/>
+            <ellipse cx="195" cy="170" rx="92" ry="26" fill="var(--scene-water-light)"/>
+            <!-- Lily Pads & Lotus -->
+            <ellipse cx="152" cy="176" rx="24" ry="10" fill="var(--scene-leaf)"/>
+            <ellipse cx="242" cy="184" rx="26" ry="11" fill="var(--scene-grass-deep)"/>
+            <ellipse cx="268" cy="166" rx="18" ry="8" fill="var(--scene-leaf)"/>
+            <!-- Pink Lotus Flower -->
+            <g transform="translate(242,178)">
+              <ellipse cx="-8" cy="-4" rx="7" ry="11" transform="rotate(-24)" fill="var(--scene-lotus)"/>
+              <ellipse cx="8" cy="-4" rx="7" ry="11" transform="rotate(24)" fill="var(--scene-lotus)"/>
+              <ellipse cx="0" cy="-7" rx="7" ry="12" fill="var(--scene-lotus-light)"/>
+            </g>
+            <!-- Cute Green Frog on Left Lily Pad -->
+            <g transform="translate(152,168)">
+              <ellipse cx="0" cy="2" rx="11" ry="8" fill="var(--scene-frog)"/>
+              <circle cx="-5" cy="-5" r="4" fill="var(--scene-frog)"/>
+              <circle cx="5" cy="-5" r="4" fill="var(--scene-frog)"/>
+              <circle cx="-5" cy="-6" r="1.8" fill="var(--scene-cloud)"/>
+              <circle cx="5" cy="-6" r="1.8" fill="var(--scene-cloud)"/>
+            </g>
+            <!-- Tall Reeds & Cattails -->
+            <g stroke="var(--scene-leaf)" stroke-width="3.5" stroke-linecap="round">
+              <line x1="68" y1="186" x2="62" y2="112"/>
+              <line x1="80" y1="190" x2="82" y2="104"/>
+              <line x1="92" y1="188" x2="100" y2="122"/>
+              <line x1="320" y1="188" x2="324" y2="110"/>
+              <line x1="334" y1="184" x2="342" y2="124"/>
+            </g>
+            <rect x="78" y="108" width="8" height="22" rx="4" fill="var(--scene-wood)"/>
+            <rect x="320" y="114" width="8" height="20" rx="4" fill="var(--scene-wood)"/>
+          </svg>
+        `;
+      }
+
+      if (id === `streams` && !isMystery) {
+        return `
+          <svg viewBox="0 0 400 240" role="img" aria-label="Illustration of a narrow clear stream bubbling over pebbles through a green forest">
+            <rect width="400" height="240" fill="var(--scene-sky)"/>
+            <!-- Forest Canopy Backdrop -->
+            <path d="M0,95 Q90,55 180,95 T400,85 L400,240 L0,240 Z" fill="var(--scene-leaf)"/>
+            <path d="M0,125 Q200,108 400,128 L400,240 L0,240 Z" fill="var(--scene-grass)"/>
+            <!-- Tree Trunks on Left & Right -->
+            <rect x="24" y="45" width="22" height="150" rx="4" fill="var(--scene-wood)"/>
+            <circle cx="35" cy="45" r="38" fill="var(--scene-grass-deep)"/>
+            <rect x="348" y="40" width="24" height="160" rx="4" fill="var(--scene-wood)"/>
+            <circle cx="360" cy="42" r="42" fill="var(--scene-grass-deep)"/>
+            <!-- Narrow Bubbling Stream -->
+            <path d="M188,118 Q165,148 205,176 T175,240 L252,240 Q268,195 232,168 T212,118 Z" fill="var(--scene-water)"/>
+            <path d="M194,122 Q178,150 212,176 T195,238" stroke="var(--scene-water-light)" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <!-- Smooth Stepping Stones & Pebbles -->
+            <ellipse cx="164" cy="175" rx="16" ry="8" fill="var(--scene-rock)"/>
+            <ellipse cx="256" cy="196" rx="18" ry="9" fill="var(--scene-rock-dark)"/>
+            <ellipse cx="204" cy="192" rx="11" ry="6" fill="var(--scene-rock)"/>
+            <ellipse cx="225" cy="222" rx="13" ry="6" fill="var(--scene-rock)"/>
+            <ellipse cx="182" cy="148" rx="9" ry="5" fill="var(--scene-rock-dark)"/>
+            <!-- White Water Ripples Around Stones -->
+            <path d="M193,186 Q204,180 216,186" stroke="var(--scene-foam)" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M214,215 Q225,210 236,216" stroke="var(--scene-foam)" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <circle cx="202" cy="162" r="3" fill="var(--scene-foam)"/>
+            <circle cx="222" cy="204" r="3" fill="var(--scene-foam)"/>
+          </svg>
+        `;
+      }
+
+      if (id === `springs` && !isMystery) {
+        return `
+          <svg viewBox="0 0 400 240" role="img" aria-label="Illustration of a natural spring where underground water bubbles out of hillside rocks">
+            <rect width="400" height="240" fill="var(--scene-sky)"/>
+            <g fill="var(--scene-cloud)">
+              <ellipse cx="305" cy="44" rx="30" ry="13"/>
+              <ellipse cx="326" cy="39" rx="18" ry="10"/>
+            </g>
+            <!-- Rocky Hillside on Left -->
+            <path d="M0,45 Q125,52 175,140 L175,240 L0,240 Z" fill="var(--scene-grass-deep)"/>
+            <path d="M0,120 Q200,115 400,132 L400,240 L0,240 Z" fill="var(--scene-grass)"/>
+            <!-- Boulders & Rock Outcrop -->
+            <ellipse cx="95" cy="126" rx="58" ry="38" fill="var(--scene-rock-dark)"/>
+            <ellipse cx="75" cy="112" rx="44" ry="26" fill="var(--scene-rock)"/>
+            <ellipse cx="136" cy="146" rx="36" ry="24" fill="var(--scene-rock)"/>
+            <!-- Underground Crack & Emerging Clear Spring Pool -->
+            <path d="M110,136 Q135,134 150,152 L116,158 Z" fill="var(--scene-water-deep)"/>
+            <ellipse cx="222" cy="184" rx="115" ry="34" fill="var(--scene-water)"/>
+            <ellipse cx="215" cy="180" rx="92" ry="24" fill="var(--scene-water-light)"/>
+            <!-- Gushing Bubbling Arcs from Rock -->
+            <path d="M126,144 Q152,138 168,166" stroke="var(--scene-foam)" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M120,148 Q144,148 156,174" stroke="var(--scene-water-light)" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <!-- Concentric Bubbling Rings -->
+            <ellipse cx="168" cy="174" rx="22" ry="8" stroke="var(--scene-foam)" stroke-width="2.5" fill="none"/>
+            <ellipse cx="168" cy="174" rx="36" ry="13" stroke="var(--scene-foam)" stroke-width="2" fill="none"/>
+            <circle cx="160" cy="166" r="4" fill="var(--scene-foam)"/>
+            <circle cx="176" cy="168" r="3" fill="var(--scene-foam)"/>
+            <circle cx="168" cy="158" r="3.5" fill="var(--scene-foam)"/>
+            <!-- Wildflowers -->
+            <circle cx="344" cy="165" r="5" fill="var(--scene-lotus)"/>
+            <circle cx="362" cy="178" r="5" fill="var(--scene-sun)"/>
+          </svg>
+        `;
+      }
+
+      if (id === `glaciers` && !isMystery) {
+        return `
+          <svg viewBox="0 0 400 240" role="img" aria-label="Illustration of a giant frozen glacier of thick ice and snow between high mountain peaks">
+            <rect width="400" height="240" fill="var(--scene-sky)"/>
+            <g fill="var(--scene-cloud)">
+              <ellipse cx="75" cy="38" rx="28" ry="12"/>
+              <ellipse cx="330" cy="42" rx="32" ry="13"/>
+            </g>
+            <!-- High Jagged Cold Peaks -->
+            <polygon points="0,240 0,88 78,26 172,155" fill="var(--scene-mountain-dark)"/>
+            <polygon points="78,26 112,72 90,66 78,82 62,64 42,74" fill="var(--scene-snow)"/>
+            <polygon points="225,155 318,24 400,92 400,240" fill="var(--scene-mountain-dark)"/>
+            <polygon points="318,24 352,68 334,62 318,78 302,64 282,72" fill="var(--scene-snow)"/>
+            <polygon points="110,165 200,48 290,165" fill="var(--scene-mountain)"/>
+            <polygon points="200,48 238,96 218,90 200,106 182,90 162,96" fill="var(--scene-snow)"/>
+            <!-- Massive Glacier Ice River -->
+            <path d="M168,88 L232,88 Q258,155 292,220 L108,220 Q142,155 168,88 Z" fill="var(--scene-ice)"/>
+            <path d="M180,96 L220,96 Q240,155 268,215 L142,215 Q162,155 180,96 Z" fill="var(--scene-snow)"/>
+            <!-- Thick Ice Face / Crevasses at Glacier Toe -->
+            <polygon points="108,220 292,220 284,238 116,238" fill="var(--scene-ice-deep)"/>
+            <path d="M150,155 L186,162 M214,174 L252,168 M164,188 L228,194" stroke="var(--scene-ice-deep)" stroke-width="3" stroke-linecap="round"/>
+            <!-- Small Meltwater Pool at Edge -->
+            <ellipse cx="200" cy="234" rx="54" ry="8" fill="var(--scene-water)"/>
+          </svg>
+        `;
+      }
+
+      if (id === `waterfalls` && !isMystery) {
+        return `
+          <svg viewBox="0 0 400 240" role="img" aria-label="Illustration of a tall waterfall plunging over a steep rocky cliff into a misty pool">
+            <rect width="400" height="240" fill="var(--scene-sky)"/>
+            <g fill="var(--scene-cloud)">
+              <ellipse cx="95" cy="40" rx="30" ry="13"/>
+              <ellipse cx="315" cy="36" rx="28" ry="12"/>
+            </g>
+            <!-- Green Mountain Top -->
+            <path d="M0,78 Q120,62 245,76 L245,240 L0,240 Z" fill="var(--scene-grass-deep)"/>
+            <!-- Steep Rocky Cliff -->
+            <polygon points="55,76 265,76 285,200 40,200" fill="var(--scene-rock-dark)"/>
+            <polygon points="245,76 350,95 360,205 265,200" fill="var(--scene-rock)"/>
+            <!-- Upper River Approaching Cliff -->
+            <path d="M155,64 Q190,62 225,76 L150,76 Z" fill="var(--scene-water)"/>
+            <!-- Rushing Waterfall Curtain -->
+            <rect x="148" y="76" width="76" height="122" rx="6" fill="var(--scene-water)"/>
+            <rect x="158" y="76" width="16" height="122" fill="var(--scene-water-light)"/>
+            <rect x="186" y="76" width="14" height="122" fill="var(--scene-foam)"/>
+            <rect x="208" y="76" width="10" height="122" fill="var(--scene-water-light)"/>
+            <!-- Plunge Pool & Splashy Mist -->
+            <rect x="0" y="196" width="400" height="44" fill="var(--scene-grass)"/>
+            <ellipse cx="186" cy="212" rx="115" ry="22" fill="var(--scene-water-deep)"/>
+            <ellipse cx="186" cy="210" rx="102" ry="16" fill="var(--scene-water)"/>
+            <g fill="var(--scene-foam)">
+              <circle cx="152" cy="196" r="14"/>
+              <circle cx="174" cy="192" r="18"/>
+              <circle cx="198" cy="194" r="16"/>
+              <circle cx="218" cy="198" r="12"/>
+            </g>
+            <!-- Cliff Bushes -->
+            <circle cx="62" cy="178" r="22" fill="var(--scene-leaf)"/>
+            <circle cx="332" cy="186" r="24" fill="var(--scene-leaf)"/>
+          </svg>
+        `;
+      }
+
+      if (id === `groundwater` && !isMystery) {
+        return `
+          <svg viewBox="0 0 400 240" role="img" aria-label="Cutaway illustration showing rainwater stored underground as groundwater, drawn by a village well and handpump">
+            <rect width="400" height="118" fill="var(--scene-sky)"/>
+            <circle cx="348" cy="38" r="18" fill="var(--scene-sun)"/>
+            <!-- Underground Soil Strata -->
+            <rect x="0" y="114" width="400" height="14" fill="var(--scene-grass)"/>
+            <rect x="0" y="128" width="400" height="34" fill="var(--scene-earth)"/>
+            <rect x="0" y="162" width="400" height="24" fill="var(--scene-earth-deep)"/>
+            <!-- Deep Underground Water Layer (Aquifer) -->
+            <rect x="0" y="186" width="400" height="54" fill="var(--scene-water-deep)"/>
+            <path d="M0,192 Q50,186 100,192 T200,192 T300,192 T400,192 L400,240 L0,240 Z" fill="var(--scene-water)"/>
+            <!-- Underground Rocks inside Water Layer -->
+            <ellipse cx="52" cy="214" rx="18" ry="10" fill="var(--scene-rock-dark)"/>
+            <ellipse cx="185" cy="222" rx="22" ry="9" fill="var(--scene-rock)"/>
+            <ellipse cx="336" cy="216" rx="20" ry="10" fill="var(--scene-rock-dark)"/>
+            <!-- Well Shaft Reaching Underground Water -->
+            <rect x="92" y="114" width="44" height="96" fill="var(--scene-rock-dark)"/>
+            <rect x="98" y="176" width="32" height="34" fill="var(--scene-water-light)"/>
+            <!-- Above-ground Brick Well -->
+            <rect x="84" y="88" width="60" height="26" rx="3" fill="var(--scene-brick)"/>
+            <rect x="80" y="84" width="68" height="6" rx="2" fill="var(--scene-rock)"/>
+            <path d="M90,84 L90,56 L138,56 L138,84" stroke="var(--scene-wood)" stroke-width="4" fill="none"/>
+            <polygon points="78,58 114,38 150,58" fill="var(--scene-earth)"/>
+            <line x1="114" y1="56" x2="114" y2="108" stroke="var(--scene-sand)" stroke-width="2.5"/>
+            <rect x="106" y="106" width="16" height="12" rx="2" fill="var(--scene-rock)"/>
+            <!-- Handpump & Pipe Reaching Deep Underground -->
+            <rect x="266" y="114" width="8" height="98" fill="var(--scene-rock)"/>
+            <rect x="256" y="108" width="28" height="8" rx="3" fill="var(--scene-rock-dark)"/>
+            <rect x="263" y="72" width="14" height="36" rx="3" fill="var(--scene-pump)"/>
+            <path d="M263,82 L248,86 L248,92" stroke="var(--scene-pump)" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M277,78 L302,68" stroke="var(--scene-rock-dark)" stroke-width="4.5" stroke-linecap="round"/>
+            <!-- Water Pouring into Bucket -->
+            <path d="M248,92 L248,104" stroke="var(--scene-water-light)" stroke-width="4" stroke-linecap="round"/>
+            <rect x="238" y="102" width="18" height="14" rx="3" fill="var(--scene-water)"/>
+            <!-- Rain Seeping Arrows -->
+            <path d="M196,120 L196,176" stroke="var(--scene-water-light)" stroke-width="3" stroke-dasharray="5 4"/>
+            <path d="M190,170 L196,178 L202,170" stroke="var(--scene-water-light)" stroke-width="3" stroke-linecap="round" fill="none"/>
+          </svg>
+        `;
+      }
+
+      // Mystery Scenes (distinct compositions for Final Challenge)
+      if (id === `glaciers` && isMystery) {
+        return `
+          <svg viewBox="0 0 400 240" role="img" aria-label="Mystery picture 1: close-up of a frozen blue-white ice river winding between dark mountain cliffs">
+            <rect width="400" height="240" fill="var(--scene-sky-dusk)"/>
+            <polygon points="0,240 0,30 140,145" fill="var(--scene-mountain-dark)"/>
+            <polygon points="260,145 400,25 400,240" fill="var(--scene-mountain-dark)"/>
+            <polygon points="95,120 200,32 305,120" fill="var(--scene-mountain)"/>
+            <polygon points="200,32 232,62 200,72 168,62" fill="var(--scene-snow)"/>
+            <!-- Winding Ice Sheet -->
+            <path d="M150,82 Q200,115 248,82 L318,222 L82,222 Z" fill="var(--scene-snow)"/>
+            <path d="M126,145 Q200,165 274,145 L318,222 L82,222 Z" fill="var(--scene-ice)"/>
+            <polygon points="82,222 318,222 306,240 94,240" fill="var(--scene-ice-deep)"/>
+            <path d="M135,175 L195,182 M210,192 L272,184" stroke="var(--scene-water-deep)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+
+      if (id === `groundwater` && isMystery) {
+        return `
+          <svg viewBox="0 0 400 240" role="img" aria-label="Mystery picture 2: cutaway view of water stored beneath soil layers being lifted by a handpump">
+            <rect width="400" height="106" fill="var(--scene-sky)"/>
+            <g fill="var(--scene-cloud)">
+              <ellipse cx="90" cy="36" rx="30" ry="12"/>
+              <ellipse cx="112" cy="32" rx="18" ry="10"/>
+            </g>
+            <!-- Raindrops soaking into soil -->
+            <g fill="var(--scene-water)">
+              <circle cx="84" cy="64" r="3.5"/><circle cx="110" cy="76" r="3.5"/><circle cx="136" cy="62" r="3.5"/>
+            </g>
+            <!-- Soil Layers -->
+            <rect x="0" y="102" width="400" height="14" fill="var(--scene-grass)"/>
+            <rect x="0" y="116" width="400" height="36" fill="var(--scene-earth)"/>
+            <rect x="0" y="152" width="400" height="28" fill="var(--scene-earth-deep)"/>
+            <rect x="0" y="180" width="400" height="60" fill="var(--scene-water)"/>
+            <!-- Rocks in Underground Water -->
+            <ellipse cx="75" cy="210" rx="24" ry="11" fill="var(--scene-rock)"/>
+            <ellipse cx="195" cy="218" rx="28" ry="11" fill="var(--scene-rock-dark)"/>
+            <ellipse cx="328" cy="208" rx="22" ry="10" fill="var(--scene-rock)"/>
+            <!-- Seeping Arrows -->
+            <path d="M110,118 L110,170" stroke="var(--scene-water-light)" stroke-width="3.5" stroke-dasharray="5 4"/>
+            <path d="M103,164 L110,173 L117,164" stroke="var(--scene-water-light)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <!-- Handpump & Deep Pipe -->
+            <rect x="266" y="102" width="10" height="104" fill="var(--scene-rock-dark)"/>
+            <rect x="262" y="64" width="18" height="38" rx="4" fill="var(--scene-pump)"/>
+            <path d="M262,74 L244,78 L244,86" stroke="var(--scene-pump)" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M280,70 L310,60" stroke="var(--scene-rock-dark)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M244,86 L244,98" stroke="var(--scene-water-light)" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+
+      if (id === `waterfalls` && isMystery) {
+        return `
+          <svg viewBox="0 0 400 240" role="img" aria-label="Mystery picture 3: two-step rocky cliff with freshwater plunging down into mist">
+            <rect width="400" height="240" fill="var(--scene-sky)"/>
+            <polygon points="0,42 180,55 215,210 0,210" fill="var(--scene-rock-dark)"/>
+            <polygon points="215,75 400,52 400,210 215,210" fill="var(--scene-rock)"/>
+            <rect x="0" y="38" width="195" height="22" fill="var(--scene-grass-deep)"/>
+            <rect x="235" y="48" width="165" height="20" fill="var(--scene-grass-deep)"/>
+            <!-- Upper & Lower Plunge -->
+            <rect x="160" y="54" width="66" height="62" rx="4" fill="var(--scene-water)"/>
+            <rect x="172" y="54" width="14" height="62" fill="var(--scene-foam)"/>
+            <ellipse cx="195" cy="118" rx="46" ry="11" fill="var(--scene-foam)"/>
+            <rect x="166" y="120" width="70" height="84" rx="4" fill="var(--scene-water)"/>
+            <rect x="182" y="120" width="16" height="84" fill="var(--scene-water-light)"/>
+            <rect x="206" y="120" width="12" height="84" fill="var(--scene-foam)"/>
+            <!-- Base Pool -->
+            <rect x="0" y="198" width="400" height="42" fill="var(--scene-water-deep)"/>
+            <ellipse cx="200" cy="204" rx="88" ry="18" fill="var(--scene-foam)"/>
+          </svg>
+        `;
+      }
+
+      if (id === `ponds` && isMystery) {
+        return `
+          <svg viewBox="0 0 400 240" role="img" aria-label="Mystery picture 4: small circular village pool edged with stones, reeds, and pink water lilies">
+            <rect width="400" height="240" fill="var(--scene-sky-warm)"/>
+            <rect x="0" y="88" width="400" height="152" fill="var(--scene-grass)"/>
+            <ellipse cx="200" cy="166" rx="142" ry="52" fill="var(--scene-rock)"/>
+            <ellipse cx="200" cy="166" rx="126" ry="44" fill="var(--scene-water)"/>
+            <ellipse cx="196" cy="162" rx="96" ry="30" fill="var(--scene-water-light)"/>
+            <!-- Floating Lily Pads & Flowers -->
+            <ellipse cx="136" cy="164" rx="22" ry="9" fill="var(--scene-leaf)"/>
+            <circle cx="136" cy="158" r="6" fill="var(--scene-lotus)"/>
+            <ellipse cx="244" cy="174" rx="26" ry="10" fill="var(--scene-grass-deep)"/>
+            <circle cx="244" cy="168" r="7" fill="var(--scene-lotus-light)"/>
+            <!-- Reeds -->
+            <g stroke="var(--scene-leaf)" stroke-width="4" stroke-linecap="round">
+              <line x1="64" y1="168" x2="54" y2="96"/>
+              <line x1="78" y1="170" x2="80" y2="90"/>
+              <line x1="332" y1="172" x2="340" y2="98"/>
+            </g>
+            <rect x="76" y="94" width="8" height="22" rx="4" fill="var(--scene-wood)"/>
+          </svg>
+        `;
+      }
+
+      // Mystery 5: Springs
+      return `
+        <svg viewBox="0 0 400 240" role="img" aria-label="Mystery picture 5: clear underground water bubbling out from beneath mossy meadow rocks">
+          <rect width="400" height="240" fill="var(--scene-sky)"/>
+          <path d="M0,96 Q200,82 400,104 L400,240 L0,240 Z" fill="var(--scene-grass)"/>
+          <!-- Mossy Rocks -->
+          <ellipse cx="118" cy="134" rx="58" ry="32" fill="var(--scene-rock-dark)"/>
+          <ellipse cx="106" cy="122" rx="46" ry="22" fill="var(--scene-rock)"/>
+          <ellipse cx="164" cy="142" rx="34" ry="20" fill="var(--scene-rock)"/>
+          <!-- Bubbling Pool -->
+          <ellipse cx="236" cy="182" rx="112" ry="36" fill="var(--scene-water-deep)"/>
+          <ellipse cx="236" cy="180" rx="102" ry="30" fill="var(--scene-water)"/>
+          <!-- Bubble Rings Emerging -->
+          <path d="M148,144 Q174,142 188,166" stroke="var(--scene-foam)" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <ellipse cx="192" cy="176" rx="22" ry="9" stroke="var(--scene-foam)" stroke-width="2.5" fill="none"/>
+          <ellipse cx="192" cy="176" rx="38" ry="14" stroke="var(--scene-foam)" stroke-width="2" fill="none"/>
+          <circle cx="184" cy="162" r="4" fill="var(--scene-foam)"/>
+          <circle cx="198" cy="158" r="3.5" fill="var(--scene-foam)"/>
+        </svg>
+      `;
+    }
+
+    function renderChampionBadgeSvg(unlocked) {
+      return `
+        <svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Freshwater Champion badge">
+          <path d="M48,108 L34,152 L58,140 L72,154 L78,112 Z" fill="var(--primary)"/>
+          <path d="M112,108 L126,152 L102,140 L88,154 L82,112 Z" fill="var(--secondary)"/>
+          <circle cx="80" cy="74" r="54" fill="${unlocked ? 'var(--scene-gold)' : 'var(--outline-variant)'}"/>
+          <circle cx="80" cy="74" r="44" fill="${unlocked ? 'var(--scene-gold-light)' : 'var(--surface-container)'}" stroke="${unlocked ? 'var(--warning)' : 'var(--outline)'}" stroke-width="3"/>
+          <path d="M80,38 C80,38 56,64 56,81 C56,94 67,104 80,104 C93,104 104,94 104,81 C104,64 80,38 80,38 Z" fill="${unlocked ? 'var(--scene-water)' : 'var(--outline)'}"/>
+          <path d="M68,82 C68,89 73,94 79,95" stroke="var(--scene-foam)" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M80,58 L84,66 L93,67 L86,73 L88,82 L80,77 L72,82 L74,73 L67,67 L76,66 Z" fill="var(--scene-gold-light)"/>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & HUD UPDATES
+    // =========================================================================
+    function updateHud() {
+      const scoreText = document.getElementById('hud-score-text');
+      if (scoreText) scoreText.textContent = `Score: ${gameState.score}`;
+
+      const badgePill = document.getElementById('hud-badge-pill');
+      if (badgePill) {
+        if (gameState.badgeUnlocked) {
+          badgePill.classList.remove('hidden');
+        } else {
+          badgePill.classList.add('hidden');
+        }
+      }
+
+      const l1Done = gameState.exploredIds.length === FRESHWATER_SOURCES.length;
+      const l2Done = Object.keys(gameState.level2Results).filter(function (k) { return gameState.level2Results[k].solved; }).length === LEVEL2_ORDER.length;
+      const l3Done = Object.keys(gameState.level3Results).filter(function (k) { return gameState.level3Results[k].solved; }).length === LEVEL3_ORDER.length;
+      const chDone = gameState.badgeUnlocked;
+
+      const navMap = [
+        { id: 'nav-welcome', key: 'welcome', done: false },
+        { id: 'nav-level1', key: 'level1', done: l1Done },
+        { id: 'nav-level2', key: 'level2', done: l2Done },
+        { id: 'nav-level3', key: 'level3', done: l3Done },
+        { id: 'nav-challenge', key: 'challenge', done: chDone },
+        { id: 'nav-sortlab', key: 'sortlab', done: SORT_LAB_QUESTIONS.every(q => gameState.sortLabResults[q.id] && gameState.sortLabResults[q.id].solved) },
+        { id: 'nav-end', key: 'end', done: chDone }
+      ];
+
+      navMap.forEach(function (item) {
+        const el = document.getElementById(item.id);
+        if (!el) return;
+        el.classList.toggle('is-active', gameState.screen === item.key);
+        el.classList.toggle('is-done', item.done);
+      });
+    }
+
+    function goToScreen(screenName) {
+      gameState.screen = screenName;
+      gameState.level2Feedback = null;
+      gameState.level2HintOpen = false;
+      gameState.level3Feedback = null;
+      gameState.level3HintOpen = false;
+      gameState.level3LetterClue = false;
+      gameState.challengeFeedback = null;
+      gameState.challengeHintOpen = false;
+
+      // Auto-mark first gallery item as explored when entering Level 1
+      if (screenName === 'level1' && gameState.exploredIds.indexOf(gameState.selectedGalleryId) === -1) {
+        gameState.exploredIds.push(gameState.selectedGalleryId);
+      }
+
+      saveGameState();
+      renderStage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleRestartRequest(btn) {
+      if (gameState.score > 0 || gameState.exploredIds.length > 0) {
+        if (!window.confirm('Restart this activity? Your saved progress will be cleared.')) return;
+      }
+      resetGame();
+    }
+
+    function resetGame() {
+      const restartBtn = document.getElementById('hud-restart-btn');
+      if (restartBtn) {
+        restartBtn.dataset.armed = 'false';
+        restartBtn.textContent = 'Restart';
+      }
+      gameState = {
+        screen: `welcome`,
+        exploredIds: [],
+        selectedGalleryId: `rivers`,
+        score: 0,
+        level2Index: 0,
+        level2Results: {},
+        level2HintOpen: false,
+        level2Feedback: null,
+        level3Index: 0,
+        level3Results: {},
+        level3HintOpen: false,
+        level3LetterClue: false,
+        level3Feedback: null,
+        challengeIndex: 0,
+        challengeSolved: {},
+        challengeHintOpen: false,
+        challengeFeedback: null,
+        badgeUnlocked: false,
+        sortLabResults: {}
+      };
+      try { localStorage.removeItem(GAME_STORAGE_KEY); } catch (e) { /* Storage may be disabled */ }
+      saveGameState();
+      renderStage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 6. SCREEN RENDERERS
+    // =========================================================================
+    function renderStage() {
+      updateHud();
+      const stage = document.getElementById('main-stage');
+      if (!stage) return;
+
+      if (gameState.screen === 'welcome') {
+        stage.innerHTML = renderWelcomeScreen();
+      } else if (gameState.screen === 'level1') {
+        stage.innerHTML = renderLevel1Screen();
+      } else if (gameState.screen === 'level2') {
+        stage.innerHTML = renderLevel2Screen();
+      } else if (gameState.screen === 'level3') {
+        stage.innerHTML = renderLevel3Screen();
+      } else if (gameState.screen === 'challenge') {
+        stage.innerHTML = renderChallengeScreen();
+      } else if (gameState.screen === 'sortlab') {
+        stage.innerHTML = renderSortLabScreen();
+      } else if (gameState.screen === 'end') {
+        stage.innerHTML = renderEndScreen();
+      }
+    }
+
+    function renderWelcomeScreen() {
+      const hasProgress = gameState.score > 0 || gameState.exploredIds.length > 0;
+      return `
+        <section class="hero-panel animate-in">
+          <div class="welcome-grid">
+            <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+              <span class="badge">Grade 5 Science · Ages 10–11</span>
+              <h2 class="display">Explore Earth’s Precious <em>Freshwater!</em></h2>
+              <p class="prose-lead">
+                Most of Earth's water is salty ocean water. Only about 2.5% is freshwater, and most of that is frozen in ice or stored underground. People, animals and plants depend on freshwater to survive.
+              </p>
+              ${renderTeaspoonComparisonSvg()}
+              <div class="action-row">
+                <button type="button" class="btn btn-primary" onclick="goToScreen('level1')">
+                  ${hasProgress ? 'Continue in Level 1 →' : 'Start Level 1: Look & Identify →'}
+                </button>
+                ${hasProgress ? `<button type="button" class="btn btn-quiet" onclick="goToScreen('level2')">Jump to Quiz</button>` : ''}
+              </div>
+            </div>
+            <div class="scene-frame">
+              ${renderPanoramaSvg()}
+            </div>
+          </div>
+        </section>
+
+        <section class="teacher-panel" aria-labelledby="teacher-guide-title">
+          <div>
+            <p class="kicker">For Teachers</p>
+            <h2 class="section-title" id="teacher-guide-title">Classroom Activity Guide</h2>
+            <p style="margin:6px 0 0; color:var(--on-surface-variant);">A ready-to-use interactive revision activity for a freshwater lesson.</p>
+          </div>
+          <div class="teacher-facts">
+            <div class="teacher-fact"><strong>Subject</strong><br>Science</div>
+            <div class="teacher-fact"><strong>Suggested class</strong><br>Class 5</div>
+            <div class="teacher-fact"><strong>Time</strong><br>15–20 minutes</div>
+            <div class="teacher-fact"><strong>Learning skills</strong><br>Observation, identification and recall</div>
+          </div>
+          <div><strong>Learning objectives</strong>
+            <ul style="margin:6px 0 0; padding-left:22px; color:var(--on-surface-variant);">
+              <li>Identify examples of freshwater found on Earth.</li>
+              <li>Distinguish surface, frozen and underground freshwater.</li>
+              <li>Classify common freshwater sources by where water is stored.</li>
+              <li>Explain why freshwater must be conserved.</li>
+            </ul>
+          </div>
+          <p style="margin:0; color:var(--on-surface-variant); font-size:.9rem;"><strong>Classroom idea:</strong> Let learners work in pairs. Ask them to explain one picture clue before choosing an answer.</p>
+        </section>
+
+        <section style="display:grid; gap:var(--space-md); margin-top:var(--space-lg);">
+          <div>
+            <p class="kicker">How to Play</p>
+            <h2 class="section-title">Your 5 Explorer Missions</h2>
+          </div>
+          <div class="missions-grid">
+            <article class="card">
+              <span class="tag">Level 1</span>
+              <h3 style="margin:0; font-size:var(--subhead-size);">Look &amp; Identify</h3>
+              <p class="prose-lead">Explore eight freshwater places and features—from mountain glaciers to underground wells—in our picture gallery.</p>
+            </article>
+            <article class="card">
+              <span class="tag">Level 2</span>
+              <h3 style="margin:0; font-size:var(--subhead-size);">Name the Source</h3>
+              <p class="prose-lead">Study each picture carefully and pick the right name from 4 choices. Use hints whenever you need a clue!</p>
+            </article>
+            <article class="card">
+              <span class="tag">Level 3</span>
+              <h3 style="margin:0; font-size:var(--subhead-size);">Type the Name</h3>
+              <p class="prose-lead">Test your memory! Look at the picture and type the freshwater source’s name into the box.</p>
+            </article>
+            <article class="card">
+              <span class="tag">Bonus Mission</span>
+              <h3 style="margin:0; font-size:var(--subhead-size);">Freshwater Sort Lab</h3>
+              <p class="prose-lead">Sort rivers, ponds, wells, springs and glaciers by where their freshwater is found.</p>
+              <button type="button" class="btn btn-secondary" onclick="goToScreen('sortlab')">Open Sort Lab →</button>
+            </article>
+            <article class="card">
+              <span class="tag">Final Challenge</span>
+              <h3 style="margin:0; font-size:var(--subhead-size);">Unlock the Badge</h3>
+              <p class="prose-lead">Solve all 5 mystery pictures to earn the golden <strong>Freshwater Champion!</strong> badge.</p>
+            </article>
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // LEVEL 1: LOOK AND IDENTIFY
+    // -------------------------------------------------------------------------
+    function selectGallerySource(id) {
+      gameState.selectedGalleryId = id;
+      if (gameState.exploredIds.indexOf(id) === -1) {
+        gameState.exploredIds.push(id);
+      }
+      saveGameState();
+      renderStage();
+    }
+
+    function nextGallerySource() {
+      const idx = FRESHWATER_SOURCES.findIndex(function (s) { return s.id === gameState.selectedGalleryId; });
+      const nextIdx = (idx + 1) % FRESHWATER_SOURCES.length;
+      selectGallerySource(FRESHWATER_SOURCES[nextIdx].id);
+    }
+
+    function renderLevel1Screen() {
+      const active = getSourceById(gameState.selectedGalleryId);
+      const exploredCount = gameState.exploredIds.length;
+      const pct = Math.round((exploredCount / FRESHWATER_SOURCES.length) * 100);
+
+      const cardsHtml = FRESHWATER_SOURCES.map(function (src) {
+        const isSelected = src.id === active.id;
+        const isExplored = gameState.exploredIds.indexOf(src.id) !== -1;
+        return `
+          <button type="button"
+                  class="card card-interactive ${isSelected ? 'is-selected' : ''}"
+                  onclick="selectGallerySource('${src.id}')">
+            <div class="scene-frame">${renderSourceSvg(src.id, false)}</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs); width:100%;">
+              <strong style="font-size:var(--subhead-size); color:var(--on-surface);">${src.name}</strong>
+              <span class="tag ${isExplored ? 'tag--done' : ''}">${isExplored ? 'Explored ✓' : 'Tap'}</span>
+            </div>
+            <p style="margin:0; font-size:0.92rem; color:var(--on-surface-variant);">${src.shortDesc}</p>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <section style="display:grid; gap:var(--space-lg);" class="animate-in">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Level 1 · Visual Gallery</p>
+              <h2 class="section-title">Explore <em>8 Freshwater Places &amp; Features</em></h2>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="goToScreen('level2')">
+              Start Level 2: Quiz →
+            </button>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span>Explorer Stamps Collected</span>
+              <span>${exploredCount} / ${FRESHWATER_SOURCES.length} Explored</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="${exploredCount}" aria-valuemin="0" aria-valuemax="${FRESHWATER_SOURCES.length}">
+              <div class="progress-fill" style="width:${Math.max(pct, 6)}%"></div>
+            </div>
+          </div>
+
+          <!-- Active Spotlight Inspector -->
+          <div class="hero-panel card-wrapper">
+            <div class="spotlight-inner">
+              <div class="scene-frame">${renderSourceSvg(active.id, false)}</div>
+              <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); align-items:center;">
+                  <span class="badge">${active.category}</span>
+                  <span class="tag tag--done">Explored ✓</span>
+                </div>
+                <h3 class="section-title">${active.name}</h3>
+                <p style="margin:0;"><strong>What it is:</strong> ${active.shortDesc}</p>
+                <p style="margin:0;"><strong>Where to find it:</strong> ${active.whereFound}</p>
+                <p style="margin:0;"><strong>How to spot it:</strong> ${active.visualClue}</p>
+                <div class="feedback-box feedback-box--hint" style="margin-top:var(--space-xs);">
+                  <p class="feedback-text"><strong>Science Note:</strong> ${active.scienceFact}</p>
+                </div>
+                <div class="action-row" style="margin-top:var(--space-xs);">
+                  <button type="button" class="btn btn-secondary" onclick="nextGallerySource()">Next Source →</button>
+                  <button type="button" class="btn btn-primary" onclick="goToScreen('level2')">Ready for Level 2 →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8 Freshwater Cards Grid -->
+          <div class="card-grid">
+            ${cardsHtml}
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // LEVEL 2: NAME THE FRESHWATER SOURCE (Multiple Choice)
+    // -------------------------------------------------------------------------
+    function getLevel2Options(correctId) {
+      const distractorsMap = {
+        waterfalls: [`waterfalls`, `rivers`, `glaciers`, `springs`],
+        ponds: [`ponds`, `lakes`, `springs`, `streams`],
+        groundwater: [`groundwater`, `springs`, `ponds`, `rivers`],
+        glaciers: [`glaciers`, `waterfalls`, `lakes`, `streams`],
+        rivers: [`rivers`, `streams`, `lakes`, `waterfalls`],
+        springs: [`springs`, `ponds`, `groundwater`, `streams`],
+        lakes: [`lakes`, `ponds`, `rivers`, `glaciers`],
+        streams: [`streams`, `rivers`, `springs`, `waterfalls`]
+      };
+      const ids = distractorsMap[correctId] || [`rivers`, `lakes`, `ponds`, `streams`];
+      // Deterministic rotation by index so correct answer isn't always option A
+      const shift = LEVEL2_ORDER.indexOf(correctId) % 4;
+      const rotated = ids.slice(shift).concat(ids.slice(0, shift));
+      return rotated.map(function (id) { return getSourceById(id); });
+    }
+
+    function submitLevel2Answer(chosenId) {
+      const currentId = LEVEL2_ORDER[gameState.level2Index];
+      const currentSrc = getSourceById(currentId);
+      if (!gameState.level2Results[currentId]) {
+        gameState.level2Results[currentId] = { attempts: 0, solved: false, points: 0, triedIds: [] };
+      }
+      const record = gameState.level2Results[currentId];
+      if (record.solved) return;
+
+      record.attempts += 1;
+      if (record.triedIds.indexOf(chosenId) === -1) {
+        record.triedIds.push(chosenId);
+      }
+
+      if (chosenId === currentId) {
+        const pts = record.attempts === 1 ? 10 : 5;
+        record.solved = true;
+        record.points = pts;
+        gameState.score += pts;
+        gameState.level2Feedback = {
+          type: 'success',
+          title: `Excellent! You got it right! 🎉`,
+          text: `+${pts} points! ${currentSrc.name}: ${currentSrc.shortDesc}`
+        };
+      } else {
+        gameState.level2Feedback = {
+          type: 'error',
+          title: `Oops! Try again. Look carefully at the picture.`,
+          text: `Look at the clues in the picture, or tap "Need a Hint?" for help!`
+        };
+      }
+
+      saveGameState();
+      renderStage();
+    }
+
+    function toggleLevel2Hint() {
+      gameState.level2HintOpen = !gameState.level2HintOpen;
+      renderStage();
+    }
+
+    function nextLevel2Question() {
+      if (gameState.level2Index < LEVEL2_ORDER.length - 1) {
+        gameState.level2Index += 1;
+        gameState.level2Feedback = null;
+        gameState.level2HintOpen = false;
+        saveGameState();
+        renderStage();
+      } else {
+        goToScreen('level3');
+      }
+    }
+
+    function renderLevel2Screen() {
+      const currentId = LEVEL2_ORDER[gameState.level2Index];
+      const currentSrc = getSourceById(currentId);
+      const record = gameState.level2Results[currentId] || { attempts: 0, solved: false, points: 0, triedIds: [] };
+      const options = getLevel2Options(currentId);
+      const letters = [`A`, `B`, `C`, `D`];
+
+      const solvedCount = Object.keys(gameState.level2Results).filter(function (k) {
+        return gameState.level2Results[k].solved;
+      }).length;
+      const pct = Math.round((solvedCount / LEVEL2_ORDER.length) * 100);
+      const level2Points = Object.keys(gameState.level2Results).reduce(function (sum, k) {
+        return sum + (gameState.level2Results[k].points || 0);
+      }, 0);
+
+      const optionsHtml = options.map(function (opt, idx) {
+        const isCorrect = record.solved && opt.id === currentId;
+        const isWrong = record.triedIds && record.triedIds.indexOf(opt.id) !== -1 && opt.id !== currentId;
+        return `
+          <button type="button"
+                  class="option-btn ${isCorrect ? 'is-correct' : ''} ${isWrong ? 'is-wrong' : ''}"
+                  ${record.solved || isWrong ? 'disabled' : ''}
+                  onclick="submitLevel2Answer('${opt.id}')">
+            <span style="display:flex; align-items:center; gap:var(--space-md);">
+              <span class="option-letter">${letters[idx]}</span>
+              <span>${opt.name}</span>
+            </span>
+            <span>${isCorrect ? '✓' : isWrong ? '✕' : ''}</span>
+          </button>
+        `;
+      }).join('');
+
+      let feedbackHtml = '';
+      if (gameState.level2Feedback) {
+        const cls = gameState.level2Feedback.type === 'success' ? 'feedback-box--success' : 'feedback-box--error';
+        feedbackHtml = `
+          <div class="feedback-box ${cls}" role="status" aria-live="polite">
+            <p class="feedback-title">${gameState.level2Feedback.title}</p>
+            <p class="feedback-text">${gameState.level2Feedback.text}</p>
+          </div>
+        `;
+      } else if (record.solved) {
+        feedbackHtml = `
+          <div class="feedback-box feedback-box--success">
+            <p class="feedback-title">Excellent! You got it right! 🎉</p>
+            <p class="feedback-text">${currentSrc.name}: ${currentSrc.shortDesc}</p>
+          </div>
+        `;
+      }
+
+      return `
+        <section style="display:grid; gap:var(--space-lg);" class="animate-in">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Level 2 · Multiple-Choice Quiz</p>
+              <h2 class="section-title">Name the <em>Freshwater</em> Source</h2>
+            </div>
+            <div class="stat-pill">Level 2 Score: ${level2Points} / 80</div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span>Picture ${gameState.level2Index + 1} of ${LEVEL2_ORDER.length}</span>
+              <span>${solvedCount} / ${LEVEL2_ORDER.length} Answered</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="${solvedCount}" aria-valuemin="0" aria-valuemax="${LEVEL2_ORDER.length}">
+              <div class="progress-fill" style="width:${Math.max(pct, 6)}%"></div>
+            </div>
+          </div>
+
+          <div class="hero-panel">
+            <div class="quiz-layout">
+              <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+                <div class="scene-frame">${renderSourceSvg(currentId, false)}</div>
+                <p class="kicker" style="margin-top:var(--space-xs);">Look closely at the water and surroundings</p>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+                <h3 style="margin:0; font-size:var(--subhead-size);">Which freshwater source is shown in this picture?</h3>
+                <div class="options-list">
+                  ${optionsHtml}
+                </div>
+                <div class="action-row">
+                  <button type="button" class="btn btn-quiet" onclick="toggleLevel2Hint()">
+                    ${gameState.level2HintOpen ? 'Hide Hint' : 'Need a Hint?'}
+                  </button>
+                  ${record.solved ? `
+                    <button type="button" class="btn btn-primary" onclick="nextLevel2Question()">
+                      ${gameState.level2Index < LEVEL2_ORDER.length - 1 ? 'Next Picture →' : 'Continue to Level 3 →'}
+                    </button>
+                  ` : ''}
+                </div>
+                ${gameState.level2HintOpen ? `
+                  <div class="feedback-box feedback-box--hint">
+                    <p class="feedback-text"><strong>Hint:</strong> ${currentSrc.hint}</p>
+                  </div>
+                ` : ''}
+                ${feedbackHtml}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // LEVEL 3: TYPE THE NAME
+    // -------------------------------------------------------------------------
+    function normalizeAnswer(str) {
+      return String(str || '').trim().toLowerCase().replace(/[^a-z\s]/g, '').replace(/\s+/g, ' ');
+    }
+
+    function editDistance(a, b) {
+      const m = a.length;
+      const n = b.length;
+      const dp = [];
+      for (let i = 0; i <= m; i++) {
+        dp[i] = [i];
+      }
+      for (let j = 0; j <= n; j++) {
+        dp[0][j] = j;
+      }
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(
+            dp[i - 1][j] + 1,
+            dp[i][j - 1] + 1,
+            dp[i - 1][j - 1] + cost
+          );
+        }
+      }
+      return dp[m][n];
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function submitLevel3Answer(event) {
+      if (event) event.preventDefault();
+      const inputEl = event && event.target ? event.target.querySelector('input[name="freshwaterName"]') : null;
+      if (!inputEl) return;
+
+      const raw = inputEl.value;
+      const cleaned = normalizeAnswer(raw);
+      const currentId = LEVEL3_ORDER[gameState.level3Index];
+      const currentSrc = getSourceById(currentId);
+
+      if (!cleaned) {
+        gameState.level3Feedback = {
+          type: 'error',
+          title: `Please type a name first!`,
+          text: `Type the name of the freshwater source in the box, then click Submit.`
+        };
+        renderStage();
+        return;
+      }
+
+      if (!gameState.level3Results[currentId]) {
+        gameState.level3Results[currentId] = { attempts: 0, solved: false, points: 0, lastValue: '' };
+      }
+      const record = gameState.level3Results[currentId];
+      if (record.solved) return;
+
+      record.attempts += 1;
+      record.lastValue = raw;
+
+      const isExact = currentSrc.accepted.indexOf(cleaned) !== -1;
+      if (isExact) {
+        const pts = record.attempts === 1 ? 15 : 10;
+        record.solved = true;
+        record.points = pts;
+        gameState.score += pts;
+        const extraWellNote = (currentId === 'groundwater' && cleaned !== 'groundwater' && cleaned !== 'ground water')
+          ? ` In science, water drawn from wells and handpumps is called Groundwater!`
+          : '';
+        gameState.level3Feedback = {
+          type: 'success',
+          title: `Excellent! You got it right! 🎉`,
+          text: `+${pts} points! That is ${currentSrc.name}.${extraWellNote}`
+        };
+      } else {
+        // Check close spelling
+        const isClose = currentSrc.accepted.some(function (word) {
+          return word.length >= 4 && editDistance(cleaned, word) <= 2;
+        });
+        gameState.level3Feedback = {
+          type: 'error',
+          title: `Oops! Try again. Look carefully at the picture.`,
+          text: isClose
+            ? `Your spelling is super close! Check the letters and try again (or tap Letter Clue).`
+            : `Think about the 8 freshwater sources from Level 1, or tap Hint for a clue.`
+        };
+      }
+
+      saveGameState();
+      renderStage();
+    }
+
+    function toggleLevel3Hint() {
+      gameState.level3HintOpen = !gameState.level3HintOpen;
+      renderStage();
+    }
+
+    function revealLevel3LetterClue() {
+      gameState.level3LetterClue = true;
+      renderStage();
+    }
+
+    function revealLevel3Answer() {
+      const currentId = LEVEL3_ORDER[gameState.level3Index];
+      const currentSrc = getSourceById(currentId);
+      if (!gameState.level3Results[currentId]) {
+        gameState.level3Results[currentId] = { attempts: 2, solved: false, points: 0, lastValue: currentSrc.name };
+      }
+      gameState.level3Results[currentId].solved = true;
+      gameState.level3Results[currentId].points = 0;
+      gameState.level3Results[currentId].lastValue = currentSrc.name;
+      gameState.level3Feedback = {
+        type: 'hint',
+        title: `Answer revealed: ${currentSrc.name}`,
+        text: `${currentSrc.shortDesc} Keep going—you will remember it next time!`
+      };
+      saveGameState();
+      renderStage();
+    }
+
+    function nextLevel3Question() {
+      if (gameState.level3Index < LEVEL3_ORDER.length - 1) {
+        gameState.level3Index += 1;
+        gameState.level3Feedback = null;
+        gameState.level3HintOpen = false;
+        gameState.level3LetterClue = false;
+        saveGameState();
+        renderStage();
+      } else {
+        goToScreen('challenge');
+      }
+    }
+
+    function renderLevel3Screen() {
+      const currentId = LEVEL3_ORDER[gameState.level3Index];
+      const currentSrc = getSourceById(currentId);
+      const record = gameState.level3Results[currentId] || { attempts: 0, solved: false, points: 0, lastValue: '' };
+
+      const solvedCount = Object.keys(gameState.level3Results).filter(function (k) {
+        return gameState.level3Results[k].solved;
+      }).length;
+      const pct = Math.round((solvedCount / LEVEL3_ORDER.length) * 100);
+      const level3Points = Object.keys(gameState.level3Results).reduce(function (sum, k) {
+        return sum + (gameState.level3Results[k].points || 0);
+      }, 0);
+
+      let inputStateClass = '';
+      if (record.solved) inputStateClass = 'is-success';
+      else if (gameState.level3Feedback && gameState.level3Feedback.type === 'error') inputStateClass = 'is-error';
+
+      let feedbackHtml = '';
+      if (gameState.level3Feedback) {
+        const cls = gameState.level3Feedback.type === 'success'
+          ? 'feedback-box--success'
+          : gameState.level3Feedback.type === 'hint'
+            ? 'feedback-box--hint'
+            : 'feedback-box--error';
+        feedbackHtml = `
+          <div class="feedback-box ${cls}" role="status" aria-live="polite">
+            <p class="feedback-title">${gameState.level3Feedback.title}</p>
+            <p class="feedback-text">${gameState.level3Feedback.text}</p>
+          </div>
+        `;
+      } else if (record.solved) {
+        feedbackHtml = `
+          <div class="feedback-box feedback-box--success">
+            <p class="feedback-title">Completed: ${currentSrc.name}</p>
+            <p class="feedback-text">${currentSrc.shortDesc}</p>
+          </div>
+        `;
+      }
+
+      return `
+        <section style="display:grid; gap:var(--space-lg);" class="animate-in">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Level 3 · Type the Name</p>
+              <h2 class="section-title">Spell the <em>Freshwater</em> Source</h2>
+            </div>
+            <div class="stat-pill">Level 3 Score: ${level3Points} / 120</div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span>Picture ${gameState.level3Index + 1} of ${LEVEL3_ORDER.length}</span>
+              <span>${solvedCount} / ${LEVEL3_ORDER.length} Completed</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="${solvedCount}" aria-valuemin="0" aria-valuemax="${LEVEL3_ORDER.length}">
+              <div class="progress-fill" style="width:${Math.max(pct, 6)}%"></div>
+            </div>
+          </div>
+
+          <div class="hero-panel">
+            <div class="quiz-layout">
+              <div class="scene-frame">${renderSourceSvg(currentId, false)}</div>
+              <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+                <h3 style="margin:0; font-size:var(--subhead-size);">Type the name of this freshwater source:</h3>
+
+                <form onsubmit="submitLevel3Answer(event)" style="display:grid; gap:var(--space-md);">
+                  <div class="input-row">
+                    <div class="field-group">
+                      <label class="field-label" for="type-answer-input">Freshwater Source Name</label>
+                      <input type="text"
+                             id="type-answer-input"
+                             name="freshwaterName"
+                             class="pill-input ${inputStateClass}"
+                             value="${record.solved ? currentSrc.name : escapeAttr(record.lastValue || '')}"
+                             placeholder="e.g., Rivers"
+                             autocomplete="off"
+                             ${record.solved ? 'disabled' : ''}>
+                    </div>
+                    <button type="submit" class="btn btn-primary" ${record.solved ? 'disabled' : ''}>
+                      Submit
+                    </button>
+                  </div>
+                </form>
+
+                <div class="action-row">
+                  <button type="button" class="btn btn-quiet" onclick="toggleLevel3Hint()">
+                    ${gameState.level3HintOpen ? 'Hide Hint' : 'Show Hint'}
+                  </button>
+                  ${!record.solved ? `
+                    <button type="button" class="btn btn-quiet" onclick="revealLevel3LetterClue()">Letter Clue</button>
+                  ` : ''}
+                  ${!record.solved && record.attempts >= 2 ? `
+                    <button type="button" class="btn btn-quiet" onclick="revealLevel3Answer()">Show Answer</button>
+                  ` : ''}
+                  ${record.solved ? `
+                    <button type="button" class="btn btn-primary" onclick="nextLevel3Question()">
+                      ${gameState.level3Index < LEVEL3_ORDER.length - 1 ? 'Next Picture →' : 'Go to Final Challenge →'}
+                    </button>
+                  ` : ''}
+                </div>
+
+                ${gameState.level3HintOpen ? `
+                  <div class="feedback-box feedback-box--hint">
+                    <p class="feedback-text"><strong>Hint:</strong> ${currentSrc.hint}</p>
+                  </div>
+                ` : ''}
+
+                ${gameState.level3LetterClue && !record.solved ? `
+                  <div class="feedback-box feedback-box--hint">
+                    <p class="feedback-text"><strong>Letter Pattern:</strong> ${currentSrc.wordMask}</p>
+                  </div>
+                ` : ''}
+
+                ${feedbackHtml}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // FINAL CHALLENGE: 5 MYSTERY FRESHWATER PICTURES
+    // -------------------------------------------------------------------------
+    function selectMysterySlot(index) {
+      gameState.challengeIndex = index;
+      gameState.challengeFeedback = null;
+      gameState.challengeHintOpen = false;
+      saveGameState();
+      renderStage();
+    }
+
+    function submitChallengeChoice(chosenSourceId) {
+      const mystery = MYSTERY_CHALLENGES[gameState.challengeIndex];
+      if (!gameState.challengeSolved[mystery.id]) {
+        gameState.challengeSolved[mystery.id] = { attempts: 0, solved: false, points: 0, triedIds: [] };
+      }
+      const record = gameState.challengeSolved[mystery.id];
+      if (record.solved) return;
+
+      record.attempts += 1;
+      if (record.triedIds.indexOf(chosenSourceId) === -1) {
+        record.triedIds.push(chosenSourceId);
+      }
+
+      if (chosenSourceId === mystery.sourceId) {
+        const pts = record.attempts === 1 ? 20 : 10;
+        record.solved = true;
+        record.points = pts;
+        gameState.score += pts;
+
+        const solvedTotal = MYSTERY_CHALLENGES.filter(function (m) {
+          return gameState.challengeSolved[m.id] && gameState.challengeSolved[m.id].solved;
+        }).length;
+
+        if (solvedTotal === MYSTERY_CHALLENGES.length) {
+          gameState.badgeUnlocked = true;
+        }
+
+        const src = getSourceById(mystery.sourceId);
+        gameState.challengeFeedback = {
+          type: 'success',
+          title: `Excellent! You got it right! 🎉`,
+          text: `+${pts} points! ${mystery.title} is ${src.name}. ${solvedTotal === 5 ? 'All 5 mysteries solved—you unlocked the Freshwater Champion! badge!' : ''}`
+        };
+      } else {
+        gameState.challengeFeedback = {
+          type: 'error',
+          title: `Oops! Try again. Look carefully at the picture.`,
+          text: `Use the Mystery Clue if you want a little extra help!`
+        };
+      }
+
+      saveGameState();
+      renderStage();
+    }
+
+    function toggleChallengeHint() {
+      gameState.challengeHintOpen = !gameState.challengeHintOpen;
+      renderStage();
+    }
+
+    function nextChallengeMystery() {
+      const nextUnsolved = MYSTERY_CHALLENGES.findIndex(function (m, idx) {
+        return idx > gameState.challengeIndex && !(gameState.challengeSolved[m.id] && gameState.challengeSolved[m.id].solved);
+      });
+      if (nextUnsolved !== -1) {
+        selectMysterySlot(nextUnsolved);
+      } else {
+        const anyUnsolved = MYSTERY_CHALLENGES.findIndex(function (m) {
+          return !(gameState.challengeSolved[m.id] && gameState.challengeSolved[m.id].solved);
+        });
+        if (anyUnsolved !== -1) {
+          selectMysterySlot(anyUnsolved);
+        } else {
+          goToScreen('end');
+        }
+      }
+    }
+
+    function renderChallengeScreen() {
+      const mystery = MYSTERY_CHALLENGES[gameState.challengeIndex];
+      const record = gameState.challengeSolved[mystery.id] || { attempts: 0, solved: false, points: 0, triedIds: [] };
+      const solvedCount = MYSTERY_CHALLENGES.filter(function (m) {
+        return gameState.challengeSolved[m.id] && gameState.challengeSolved[m.id].solved;
+      }).length;
+      const pct = Math.round((solvedCount / MYSTERY_CHALLENGES.length) * 100);
+
+      const slotsHtml = MYSTERY_CHALLENGES.map(function (m, idx) {
+        const isSolved = gameState.challengeSolved[m.id] && gameState.challengeSolved[m.id].solved;
+        const isCurrent = idx === gameState.challengeIndex;
+        return `
+          <button type="button"
+                  class="mystery-slot ${isCurrent ? 'is-current' : ''} ${isSolved && !isCurrent ? 'is-solved' : ''}"
+                  onclick="selectMysterySlot(${idx})">
+            <span>${isSolved ? '★' : '?'}</span>
+            <span>Mystery ${idx + 1}</span>
+          </button>
+        `;
+      }).join('');
+
+      const bankHtml = FRESHWATER_SOURCES.map(function (src) {
+        const isCorrect = record.solved && src.id === mystery.sourceId;
+        const isWrong = record.triedIds && record.triedIds.indexOf(src.id) !== -1 && src.id !== mystery.sourceId;
+        return `
+          <button type="button"
+                  class="bank-chip ${isCorrect ? 'is-correct' : ''} ${isWrong ? 'is-wrong' : ''}"
+                  ${record.solved || isWrong ? 'disabled' : ''}
+                  onclick="submitChallengeChoice('${src.id}')">
+            ${src.name}
+          </button>
+        `;
+      }).join('');
+
+      let feedbackHtml = '';
+      if (gameState.challengeFeedback) {
+        const cls = gameState.challengeFeedback.type === 'success' ? 'feedback-box--success' : 'feedback-box--error';
+        feedbackHtml = `
+          <div class="feedback-box ${cls}" role="status" aria-live="polite">
+            <p class="feedback-title">${gameState.challengeFeedback.title}</p>
+            <p class="feedback-text">${gameState.challengeFeedback.text}</p>
+          </div>
+        `;
+      } else if (record.solved) {
+        const src = getSourceById(mystery.sourceId);
+        feedbackHtml = `
+          <div class="feedback-box feedback-box--success">
+            <p class="feedback-title">Solved: ${src.name} ★</p>
+            <p class="feedback-text">${src.shortDesc}</p>
+          </div>
+        `;
+      }
+
+      return `
+        <section style="display:grid; gap:var(--space-lg);" class="animate-in">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Final Challenge · 5 Mystery Pictures</p>
+              <h2 class="section-title">Unlock the <em>Freshwater Champion!</em> Badge</h2>
+            </div>
+            <div class="stat-pill">${solvedCount} / 5 Mysteries Solved</div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span>Badge Progress</span>
+              <span>${pct}% Unlocked</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="${solvedCount}" aria-valuemin="0" aria-valuemax="5">
+              <div class="progress-fill" style="width:${Math.max(pct, 6)}%"></div>
+            </div>
+          </div>
+
+          <div class="mystery-slots">${slotsHtml}</div>
+
+          <div class="hero-panel">
+            <div class="quiz-layout">
+              <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="badge">${mystery.title}</span>
+                  <span class="tag ${record.solved ? 'tag--done' : ''}">${record.solved ? 'Solved ★' : 'Unsolved'}</span>
+                </div>
+                <div class="scene-frame">${renderSourceSvg(mystery.sourceId, true)}</div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+                <h3 style="margin:0; font-size:var(--subhead-size);">Which freshwater source is hidden in ${mystery.title}?</h3>
+                <div class="word-bank">
+                  ${bankHtml}
+                </div>
+                <div class="action-row">
+                  <button type="button" class="btn btn-quiet" onclick="toggleChallengeHint()">
+                    ${gameState.challengeHintOpen ? 'Hide Mystery Clue' : 'Show Mystery Clue'}
+                  </button>
+                  ${record.solved && !gameState.badgeUnlocked ? `
+                    <button type="button" class="btn btn-primary" onclick="nextChallengeMystery()">Next Mystery →</button>
+                  ` : ''}
+                  ${gameState.badgeUnlocked ? `
+                    <button type="button" class="btn btn-primary" onclick="goToScreen('end')">Claim Champion Badge! →</button>
+                  ` : ''}
+                </div>
+                ${gameState.challengeHintOpen ? `
+                  <div class="feedback-box feedback-box--hint">
+                    <p class="feedback-text"><strong>Mystery Clue:</strong> ${mystery.clue}</p>
+                  </div>
+                ` : ''}
+                ${feedbackHtml}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+
+    function printFreshwaterCertificate() {
+      const win = window.open('', '_blank', 'width=900,height=700');
+      if (!win) { alert('Please allow pop-ups for this site to print the certificate.'); return; }
+      const date = new Date().toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' });
+      const certificateStars = gameState.score >= 220 ? 3 : gameState.score >= 120 ? 2 : gameState.score > 0 ? 1 : 0;
+      win.document.write(`<!doctype html><html><head><title>Freshwater Explorer Certificate</title><style>body{font-family:Arial,sans-serif;background:#f8fbff;padding:35px;color:#172554}.cert{max-width:760px;margin:20px auto;padding:55px;border:8px double #2563eb;text-align:center;background:white}.small{letter-spacing:3px;color:#0e7490;font-weight:bold}.name{border-bottom:2px solid #94a3b8;display:inline-block;min-width:340px;padding:12px;font-size:28px;color:#1d4ed8}.title{font-size:42px;margin:18px 0;color:#1d4ed8}.footer{display:flex;justify-content:space-between;margin-top:55px;color:#475569}@media print{body{background:white;padding:0}.cert{margin:0 auto}}</style></head><body><main class="cert"><div class="small">SMART LEARNING LAB</div><h1 class="title">Certificate of Achievement</h1><p>This certificate is proudly presented to</p><p class="name">____________________________</p><p>for completing the <strong>Freshwater Explorers</strong> learning activity<br>and exploring where freshwater can be found.</p><h2>💧 Freshwater Explorer 💧</h2><p>Score: <strong>${gameState.score} points</strong> &nbsp; | &nbsp; Stars: <strong>${certificateStars} / 3</strong></p><div class="footer"><span>Date: ${date}</span><span>Smart Learning Lab</span></div></main><script>window.onload=()=>window.print()<\/script></body></html>`);
+      win.document.close();
+    }
+
+    // -------------------------------------------------------------------------
+    // END SCREEN: SUMMARY, CELEBRATION & CHAMPION BADGE
+    // -------------------------------------------------------------------------
+
+    // BONUS MISSION: FRESHWATER SORT LAB
+    function submitSortLabAnswer(questionId, chosenCategory) {
+      const q = SORT_LAB_QUESTIONS.find(item => item.id === questionId);
+      if (!q) return;
+      if (!gameState.sortLabResults[questionId]) gameState.sortLabResults[questionId] = {attempts:0,solved:false,points:0,tried:[]};
+      const record = gameState.sortLabResults[questionId];
+      if (record.solved) return;
+      record.attempts += 1;
+      if (!record.tried.includes(chosenCategory)) record.tried.push(chosenCategory);
+      if (chosenCategory === q.answer) {
+        record.solved = true;
+        record.points = record.attempts === 1 ? 10 : 5;
+        gameState.score += record.points;
+      }
+      saveGameState();
+      renderStage();
+    }
+
+    function renderSortLabScreen() {
+      const solved = SORT_LAB_QUESTIONS.filter(q => gameState.sortLabResults[q.id] && gameState.sortLabResults[q.id].solved).length;
+      const points = SORT_LAB_QUESTIONS.reduce((sum,q) => sum + ((gameState.sortLabResults[q.id] && gameState.sortLabResults[q.id].points) || 0),0);
+      const cards = SORT_LAB_QUESTIONS.map(q => {
+        const r = gameState.sortLabResults[q.id] || {attempts:0,solved:false,tried:[]};
+        const choices = SORT_LAB_CATEGORIES.map(c => {
+          const correct = r.solved && c.id === q.answer;
+          const wrong = r.tried.includes(c.id) && c.id !== q.answer;
+          return `<button type="button" class="sort-choice ${correct?'is-correct':''} ${wrong?'is-wrong':''}" ${r.solved || wrong?'disabled':''}
+            onclick="submitSortLabAnswer('${q.id}','${c.id}')">${c.label} ${correct?'✓':wrong?'✕':''}</button>`;
+        }).join('');
+        const feedback = r.solved ? `<p class="sort-feedback" role="status">✓ ${q.fact} (+${r.points} points)</p>` :
+          `<p class="sort-feedback" role="status">${r.attempts?'Not quite—try another category.':'Choose the correct category.'}</p>`;
+        return `<article class="sort-question"><div style="font-size:2.2rem" aria-hidden="true">${q.emoji}</div>
+          <h3 style="margin:0">${q.label}</h3><div class="options-list">${choices}</div>${feedback}</article>`;
+      }).join('');
+      return `<section class="hero-panel animate-in">
+        <div class="section-head"><div><p class="kicker">Bonus Mission · Classification</p>
+          <h2 class="section-title">Freshwater <em>Sort Lab</em></h2>
+          <p class="prose-lead">Where is the water stored? Choose one category for each example. You can retry if needed.</p></div>
+          <span class="badge">${solved}/6 sorted · ${points}/60 points</span></div>
+        <div class="science-note"><strong>Remember:</strong> Surface water is found on the land. Groundwater is stored below the ground. Glaciers store freshwater as ice. A waterfall is a feature of flowing water—not a separate water store.</div>
+        <div class="sort-question-grid">${cards}</div>
+        <div class="action-row"><button type="button" class="btn btn-quiet" onclick="goToScreen('welcome')">← Back to Missions</button>
+          <button type="button" class="btn btn-primary" onclick="goToScreen('end')">View My Results →</button></div>
+      </section>`;
+    }
+
+    function renderEndScreen() {
+      const l1Count = gameState.exploredIds.length;
+      const l2Count = Object.keys(gameState.level2Results).filter(function (k) { return gameState.level2Results[k].solved; }).length;
+      const l3Count = Object.keys(gameState.level3Results).filter(function (k) { return gameState.level3Results[k].solved; }).length;
+      const chCount = MYSTERY_CHALLENGES.filter(function (m) {
+        return gameState.challengeSolved[m.id] && gameState.challengeSolved[m.id].solved;
+      }).length;
+
+      const starCount = gameState.score >= 270 ? 3 : gameState.score >= 180 ? 2 : gameState.score > 0 ? 1 : 0;
+      const starsVisual = starCount ? '★'.repeat(starCount) + '☆'.repeat(3 - starCount) : '☆☆☆';
+
+      return `
+        <section class="celebration-stage animate-in">
+          <div class="star-burst-layer" aria-hidden="true">
+            <svg class="confetti-star" style="top:14px; left:24px;" width="26" height="26" viewBox="0 0 24 24" fill="var(--scene-gold)">
+              <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+            </svg>
+            <svg class="confetti-star" style="top:22px; right:36px;" width="24" height="24" viewBox="0 0 24 24" fill="var(--primary-container)">
+              <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+            </svg>
+            <svg class="confetti-star" style="bottom:20px; left:48%;" width="22" height="22" viewBox="0 0 24 24" fill="var(--scene-water-light)">
+              <path d="M12 3C12 3 6 11 6 15.5C6 19.1 8.7 22 12 22C15.3 22 18 19.1 18 15.5C18 11 12 3 12 3Z"/>
+            </svg>
+          </div>
+
+          <div class="celebration-grid">
+            <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+              <span class="badge">${gameState.badgeUnlocked ? 'Mission Complete!' : 'Explorer Summary'}</span>
+              <h2 class="display">Way to go, <em>Freshwater</em> Explorer!</h2>
+              <div class="closing-banner">
+                Congratulations, Freshwater Explorer! 💧 You have learned where freshwater can be found. Remember, SAVE WATER, SAVE LIFE!
+              </div>
+              <div class="action-row">
+                <button type="button" class="btn btn-primary" onclick="printFreshwaterCertificate()">Print Certificate</button>
+                <button type="button" class="btn btn-quiet" onclick="resetGame()">Restart Game</button>
+                ${!gameState.badgeUnlocked ? `
+                  <button type="button" class="btn btn-secondary" onclick="goToScreen('challenge')">Finish Mystery Challenge →</button>
+                ` : `
+                  <button type="button" class="btn btn-quiet" onclick="goToScreen('level1')">Revisit Picture Gallery</button>
+                `}
+              </div>
+            </div>
+
+            <div class="badge-showcase">
+              ${renderChampionBadgeSvg(gameState.badgeUnlocked)}
+              <h3 style="margin:0; font-size:var(--subhead-size);">
+                ${gameState.badgeUnlocked ? 'Freshwater Champion! Badge Unlocked' : 'Badge Locked (' + chCount + '/5 Mysteries)'}
+              </h3>
+              <p style="margin:0; font-size:0.95rem; color:var(--on-surface-variant);">
+                ${gameState.badgeUnlocked
+                  ? 'You identified all 5 mystery freshwater pictures!'
+                  : 'Solve all 5 mystery pictures in the Final Challenge to unlock this badge.'}
+              </p>
+            </div>
+          </div>
+
+          <div class="score-summary-grid" style="position:relative; z-index:2;">
+            <article class="card">
+              <p class="kicker">Final Score</p>
+              <p class="key-figure">${gameState.score} pts</p>
+              <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">Out of 360 possible points</p>
+            </article>
+            <article class="card">
+              <p class="kicker">Explorer Stars</p>
+              <p class="key-figure" style="color:var(--warning);">${starsVisual}</p>
+              <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">${starCount} of 3 Stars earned</p>
+            </article>
+            <article class="card">
+              <p class="kicker">Missions Completed</p>
+              <p class="key-figure" style="color:var(--secondary);">${l1Count}/8 · ${l2Count}/8 · ${l3Count}/8 · ${chCount}/5 · ${SORT_LAB_QUESTIONS.filter(q => gameState.sortLabResults[q.id] && gameState.sortLabResults[q.id].solved).length}/6</p>
+              <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">Gallery · Quiz · Typing · Mystery · Sort Lab</p>
+            </article>
+          </div>
+
+          <div class="card" style="position:relative; z-index:2; background:var(--surface-container);">
+            <h3 style="margin:0; font-size:var(--subhead-size);">How We Can Save Freshwater Every Day</h3>
+            <ul style="margin:0; padding-left:var(--space-lg); display:grid; gap:var(--space-xs); color:var(--on-surface-variant);">
+              <li>Turn off taps tightly while brushing teeth or washing hands so not a drop is wasted.</li>
+              <li>Keep ponds, lakes, streams, and rivers clean—never throw waste into water bodies.</li>
+              <li>Plant trees and protect open soil so rainwater can soak underground and recharge groundwater!</li>
+            </ul>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 7. INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      await loadGameState();
+      renderStage();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
 
