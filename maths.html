@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore interactive Maths games, puzzles and challenges for school students at Smart Learning Lab.">
+<title>Maths Games | Smart Learning Lab</title>
+
+<style>
+:root {
+    --navy: #142b4a;
+    --blue: #2563eb;
+    --purple: #7558d9;
+    --light: #f4f7fc;
+    --white: #ffffff;
+    --text: #263449;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.logo span { color: #facc15; }
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover { color: #facc15; }
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #142b4a, #2563eb, #7558d9);
+    color: white;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.hero .tagline {
+    color: #dbeafe;
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    color: #e5eaff;
+    font-size: 17px;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 25px;
+    background: #facc15;
+    color: #142b4a;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* SECTIONS */
+
+section { padding: 60px 7%; }
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    color: var(--navy);
+    font-size: 30px;
+}
+
+.section-title p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+/* CARDS */
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 26px 22px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    transition: 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+}
+
+.emoji {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.card a {
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* CLASS LEVELS */
+
+.levels {
+    background: #e9efff;
+    text-align: center;
+}
+
+.level-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.level-buttons span {
+    background: white;
+    padding: 12px 22px;
+    border-radius: 25px;
+    color: var(--navy);
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 13px;
+}
+
+footer p { margin: 5px; }
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .hero { padding: 60px 18px; }
+
+    section { padding: 45px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎓 SMART <span>LEARNING LAB</span></div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="science.html">Science</a>
+        <a href="maths.html">Maths</a>
+        <a href="computers.html">Computers</a>
+        <a href="ai.html">AI Lab</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="tagline">THINK • SOLVE • DISCOVER</div>
+
+    <h1>➗ Maths Games & Challenges</h1>
+
+    <p>
+        Make Mathematics exciting! Explore numbers,
+        solve puzzles, discover patterns and develop
+        problem-solving skills through interactive games.
+    </p>
+
+    <a href="#activities" class="hero-button">
+        Explore Maths Activities →
+    </a>
+</section>
+
+<!-- ACTIVITIES -->
+
+<section id="activities">
+
+    <div class="section-title">
+        <h2>Explore Maths Activities</h2>
+        <p>Choose a topic and challenge your mathematical thinking.</p>
+    </div>
+
+    <div class="game-grid">
+
+        <div class="card">
+            <div class="emoji">🔢</div>
+            <h3>Number System</h3>
+            <p>
+                Explore place value, number patterns,
+                comparing numbers and number sequences.
+            </p>
+            <a href="#">Explore Numbers →</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">➕</div>
+            <h3>Arithmetic Operations</h3>
+            <p>
+                Practise addition, subtraction,
+                multiplication and division through challenges.
+            </p>
+            <a href="#">Start Calculating →</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🍕</div>
+            <h3>Fractions & Decimals</h3>
+            <p>
+                Understand fractions, equivalent fractions,
+                decimals and their everyday applications.
+            </p>
+            <a href="#">Explore Fractions →</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📐</div>
+            <h3>Geometry & Shapes</h3>
+            <p>
+                Discover 2D and 3D shapes, angles,
+                symmetry and geometric patterns.
+            </p>
+            <a href="#">Explore Geometry →</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📏</div>
+            <h3>Measurement</h3>
+            <p>
+                Learn length, mass, capacity, time
+                and unit conversions through practical tasks.
+            </p>
+            <a href="#">Start Measuring →</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🧩</div>
+            <h3>Logical Reasoning</h3>
+            <p>
+                Challenge yourself with brain teasers,
+                number puzzles, patterns and logic games.
+            </p>
+            <a href="#">Solve Puzzles →</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📊</div>
+            <h3>Data Handling</h3>
+            <p>
+                Read charts, interpret graphs,
+                organise information and solve data problems.
+            </p>
+            <a href="#">Explore Data →</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🏆</div>
+            <h3>Maths Challenge</h3>
+            <p>
+                Test your skills with mixed questions,
+                timed challenges and mathematical quizzes.
+            </p>
+            <a href="#">Take the Challenge →</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- CLASS LEVELS -->
+
+<section class="levels">
+
+    <div class="section-title">
+        <h2>Learning by Class Level</h2>
+        <p>Mathematics activities for different learning stages.</p>
+    </div>
+
+    <div class="level-buttons">
+        <span>Classes 1–2</span>
+        <span>Classes 3–5</span>
+        <span>Classes 6–8</span>
+        <span>Classes 9–10</span>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <p><strong>🎓 SMART LEARNING LAB</strong></p>
+    <p>Learn • Play • Explore • Create</p>
+    <p>© 2026 Smart Learning Lab. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
