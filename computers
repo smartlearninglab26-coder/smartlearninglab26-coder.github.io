@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Explore interactive computer games, coding challenges, digital literacy and technology activities for school students.">
+
+<title>Computer Games | Smart Learning Lab</title>
+
+<style>
+:root {
+    --navy: #142b4a;
+    --blue: #2563eb;
+    --purple: #7558d9;
+    --light: #f4f7fc;
+    --white: #ffffff;
+    --text: #263449;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.logo span { color: #facc15; }
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover { color: #facc15; }
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #142b4a, #2563eb, #7558d9);
+    color: white;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.hero .tagline {
+    color: #dbeafe;
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 720px;
+    margin: auto;
+    color: #e5eaff;
+    font-size: 17px;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 25px;
+    background: #facc15;
+    color: #142b4a;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero-button:hover { background: white; }
+
+/* SECTIONS */
+
+section { padding: 60px 7%; }
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    color: var(--navy);
+    font-size: 30px;
+}
+
+.section-title p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+/* GAME CARDS */
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 26px 22px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    transition: 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+}
+
+.emoji {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.card a {
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.card a:hover { color: var(--purple); }
+
+/* LEARNING LEVELS */
+
+.levels {
+    background: #e9efff;
+    text-align: center;
+}
+
+.level-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.level-buttons span {
+    background: white;
+    padding: 12px 22px;
+    border-radius: 25px;
+    color: var(--navy);
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 13px;
+}
+
+footer p { margin: 5px; }
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .hero { padding: 60px 18px; }
+
+    section { padding: 45px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="logo">🎓 SMART <span>LEARNING LAB</span></div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="science.html">Science</a>
+        <a href="maths.html">Maths</a>
+        <a href="computers.html">Computers</a>
+        <a href="ai.html">AI Lab</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="tagline">DISCOVER • CREATE • CODE</div>
+
+    <h1>💻 Computer Games & Activities</h1>
+
+    <p>
+        Discover the world of computers through
+        interactive games, technology challenges,
+        coding puzzles and digital learning activities.
+    </p>
+
+    <a href="#activities" class="hero-button">
+        Explore Computer Activities →
+    </a>
+
+</section>
+
+<!-- ACTIVITIES SECTION -->
+
+<section id="activities">
+
+    <div class="section-title">
+        <h2>Explore Computer Activities</h2>
+        <p>Learn technology concepts through fun and practical challenges.</p>
+    </div>
+
+    <div class="game-grid">
+
+        <div class="card">
+            <div class="emoji">🖥️</div>
+            <h3>Computer Fundamentals</h3>
+            <p>
+                Discover the parts of a computer,
+                generations of computers, input,
+                processing and output.
+            </p>
+            <a href="#">Explore Computers →</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">⌨️</div>
+            <h3>Keyboard & Typing</h3>
+            <p>
+                Improve keyboard familiarity,
+                typing speed, accuracy and
+                shortcut-key knowledge.
+            </p>
+            <a href="#">Start Typing →</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🧩</div>
+            <h3>Logical Thinking</h3>
+            <p>
+                Develop computational thinking
+                through logical puzzles,
+                sequences and problem-solving.
+            </p>
+            <a href="#">Solve Challenges →</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">💻</div>
+            <h3>Coding & Programming</h3>
+            <p>
+                Discover algorithms, programming
+                concepts, sequencing, loops
+                and coding logic.
+            </p>
+            <a href="#">Explore Coding →</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">⚙️</div>
+            <h3>Hardware & Software</h3>
+            <p>
+                Understand computer hardware,
+                software, operating systems
+                and their functions.
+            </p>
+            <a href="#">Explore Technology →</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🌐</div>
+            <h3>Internet & Digital Safety</h3>
+            <p>
+                Learn about the internet,
+                web browsers, cyber safety,
+                privacy and responsible technology use.
+            </p>
+            <a href="#">Learn Digital Safety →</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🤖</div>
+            <h3>Artificial Intelligence</h3>
+            <p>
+                Discover AI, machine learning,
+                smart systems and how computers
+                learn from examples.
+            </p>
+            <a href="ai.html">Explore AI Lab →</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🏆</div>
+            <h3>Computer Quiz Challenge</h3>
+            <p>
+                Test your computer knowledge
+                through multiple-choice questions
+                and interactive quizzes.
+            </p>
+            <a href="#">Take the Quiz →</a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CLASS LEVELS -->
+
+<section class="levels">
+
+    <div class="section-title">
+        <h2>Learning by Class Level</h2>
+        <p>Computer activities for different learning stages.</p>
+    </div>
+
+    <div class="level-buttons">
+        <span>Classes 1–2</span>
+        <span>Classes 3–5</span>
+        <span>Classes 6–8</span>
+        <span>Classes 9–10</span>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <p><strong>🎓 SMART LEARNING LAB</strong></p>
+    <p>Learn • Play • Explore • Create</p>
+    <p>© 2026 Smart Learning Lab. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
