@@ -4,29 +4,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="description" content="Smart Learning Lab helps teachers gamify lessons with interactive educational games, classroom activities and AI learning resources.">
-
-<title>Smart Learning Lab | Gamify Every Lesson!</title>
+<meta name="description" content="Explore artificial intelligence through interactive experiments at Smart Learning Lab.">
+<title>AI Learning Lab | Smart Learning Lab</title>
 
 <style>
 :root {
-    --navy: #142b4a;
-    --blue: #2563eb;
-    --purple: #7558d9;
-    --light: #f4f7fc;
-    --white: #ffffff;
-    --text: #263449;
+    --purple: #7046c8;
+    --dark: #35205f;
+    --lavender: #eee7ff;
+    --light: #f8f6fc;
+    --text: #302846;
 }
 
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-}
-
-html {
-    scroll-behavior: smooth;
 }
 
 body {
@@ -36,92 +29,72 @@ body {
     line-height: 1.6;
 }
 
-/* HEADER */
-
 header {
-    background: var(--navy);
-    color: white;
+    background: white;
     padding: 18px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
+    box-shadow: 0 2px 12px #35205f12;
 }
 
 .logo {
+    color: var(--dark);
     font-size: 21px;
     font-weight: bold;
 }
 
 .logo span {
-    color: #facc15;
+    color: var(--purple);
 }
 
 nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 22px;
+    gap: 18px;
 }
 
 nav a {
-    color: white;
+    color: var(--dark);
     text-decoration: none;
     font-size: 14px;
+    font-weight: bold;
 }
 
 nav a:hover {
-    color: #facc15;
+    color: var(--purple);
 }
-
-/* HERO */
 
 .hero {
-    background: linear-gradient(120deg, #142b4a, #354f9b, #7558d9);
+    background: linear-gradient(120deg, #35205f, #7046c8, #a98be8);
     color: white;
     text-align: center;
-    padding: 90px 20px;
+    padding: 75px 20px;
 }
 
-.hero .tagline {
-    color: #c9d8ff;
-    font-weight: bold;
-    letter-spacing: 3px;
-    margin-bottom: 18px;
+.tagline {
+    color: #eee3ff;
     font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
 }
 
 .hero h1 {
-    font-size: clamp(32px, 5vw, 52px);
+    font-size: clamp(32px, 5vw, 48px);
     margin-bottom: 15px;
 }
 
 .hero p {
     max-width: 700px;
     margin: auto;
-    font-size: 17px;
-    color: #e5eaff;
+    color: #f1eaff;
 }
-
-.hero-button {
-    display: inline-block;
-    margin-top: 28px;
-    padding: 13px 26px;
-    border-radius: 30px;
-    background: #facc15;
-    color: #142b4a;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.hero-button:hover {
-    background: white;
-}
-
-/* COMMON SECTIONS */
 
 section {
-    padding: 65px 7%;
+    padding: 55px 7%;
 }
 
 .section-title {
@@ -130,108 +103,80 @@ section {
 }
 
 .section-title h2 {
-    font-size: 30px;
-    color: var(--navy);
+    color: var(--dark);
+    font-size: 29px;
 }
 
 .section-title p {
-    color: #64748b;
+    color: #777087;
     margin-top: 8px;
 }
 
-/* GAME CARDS */
-
 .game-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     gap: 22px;
 }
 
 .card {
     background: white;
-    padding: 28px 23px;
-    border-radius: 16px;
+    border: 1px solid #eee8f8;
+    border-radius: 17px;
+    padding: 26px 22px;
     text-align: center;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
-    transition: 0.25s;
+    box-shadow: 0 5px 20px #35205f0b;
+    transition: .25s;
 }
 
 .card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px #35205f18;
 }
 
 .emoji {
-    font-size: 43px;
+    font-size: 42px;
     margin-bottom: 12px;
 }
 
 .card h3 {
-    color: var(--navy);
+    color: var(--dark);
     margin-bottom: 10px;
 }
 
 .card p {
+    color: #777087;
     font-size: 14px;
-    color: #64748b;
     margin-bottom: 18px;
 }
 
 .card a {
     display: inline-block;
-    color: var(--blue);
+    background: var(--purple);
+    color: white;
     text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 13px;
     font-weight: bold;
-    font-size: 14px;
 }
 
-/* TEACHERS */
+.card a:hover {
+    background: var(--dark);
+}
 
-.teachers {
-    background: #e9efff;
+.info {
+    background: var(--lavender);
     text-align: center;
 }
 
-.teacher-content {
+.info p {
     max-width: 800px;
-    margin: auto;
+    margin: 12px auto;
+    color: #625577;
 }
-
-.teacher-content p {
-    margin-top: 15px;
-    color: #526078;
-}
-
-/* ABOUT */
-
-.about-content {
-    max-width: 850px;
-    margin: auto;
-    text-align: center;
-}
-
-.about-content p {
-    margin-top: 15px;
-    color: #64748b;
-}
-
-/* CONTACT */
-
-.contact {
-    background: white;
-    text-align: center;
-}
-
-.contact a {
-    color: var(--blue);
-    font-weight: bold;
-    text-decoration: none;
-}
-
-/* FOOTER */
 
 footer {
-    background: var(--navy);
+    background: var(--dark);
     color: white;
     text-align: center;
     padding: 25px 15px;
@@ -250,15 +195,7 @@ footer p {
 
     nav {
         justify-content: center;
-        gap: 14px;
-    }
-
-    .hero {
-        padding: 65px 18px;
-    }
-
-    section {
-        padding: 45px 6%;
+        gap: 12px;
     }
 }
 </style>
@@ -270,171 +207,86 @@ footer p {
     <div class="logo">🎓 SMART <span>LEARNING LAB</span></div>
 
     <nav>
-        <a href="#home">Home</a>
-        <a href="#games">Games</a>
-        <a href="#teachers">For Teachers</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a href="../index.html">Home</a>
+        <a href="../science.html">Science</a>
+        <a href="../maths.html">Maths</a>
+        <a href="../computers.html">Computers</a>
+        <a href="index.html">AI Lab</a>
     </nav>
 </header>
 
-<!-- HERO SECTION -->
+<section class="hero">
+    <div class="tagline">LEARN • PLAY • EXPLORE • CREATE</div>
 
-<section class="hero" id="home">
-
-    <div class="tagline">
-        LEARN • PLAY • EXPLORE • CREATE
-    </div>
-
-    <h1>Gamify Every Lesson!</h1>
+    <h1>🤖 AI Learning Lab</h1>
 
     <p>
-        Welcome to Smart Learning Lab — a creative learning
-        space where school subjects become exciting through
-        educational games, interactive classroom activities
-        and AI-powered learning experiences.
+        Discover Artificial Intelligence through interactive
+        experiments. Train simple models, recognise patterns,
+        make predictions and explore how computers learn.
     </p>
-
-    <a href="#games" class="hero-button">
-        Explore Learning Games →
-    </a>
-
 </section>
 
-<!-- GAMES SECTION -->
-
-<section id="games">
+<section id="activities">
 
     <div class="section-title">
-        <h2>Explore Our Learning Games</h2>
-        <p>Discover, practise and learn through interactive activities.</p>
+        <h2>Explore AI Activities</h2>
+        <p>Choose an experiment and start learning by doing.</p>
     </div>
 
     <div class="game-grid">
 
         <div class="card">
-            <div class="emoji">🔬</div>
-            <h3>Science Games</h3>
-            <p>
-                Explore nature, space, the human body,
-                water and scientific discoveries through
-                interactive challenges.
-            </p>
-            <a href="science.html">
-                Explore Science →
-            </a>
+            <div class="emoji">🍎</div>
+            <h3>AI Classification</h3>
+            <p>Teach a computer to recognise and classify objects using examples.</p>
+            <a href="classification.html">Start Classification →</a>
+        </div>                  
+
+        <div class="card">
+            <div class="emoji">🔍</div>
+            <h3>Object Detection</h3>
+            <p>Discover how AI identifies objects in a live camera feed.</p>
+            <a href="livedetect.html#objects">Detect Objects →</a>
         </div>
 
         <div class="card">
-            <div class="emoji">➗</div>
-            <h3>Maths Games</h3>
-            <p>
-                Develop mathematical thinking through
-                number challenges, puzzles, calculations
-                and fun problem-solving activities.
-            </p>
-            <a href="maths.html">Explore Maths →</a>
+            <div class="emoji">✋</div>
+            <h3>Hand Gesture Recognition</h3>
+            <p>Explore how AI tracks hand movements and recognises gestures.</p>
+            <a href="webcam.html#gestures">Try Hand Gestures →</a>
         </div>
-
         <div class="card">
-            <div class="emoji">💻</div>
-            <h3>Computer Games</h3>
-            <p>
-                Learn computer fundamentals, coding,
-                computational thinking and digital
-                skills through practical activities.
-            </p>
-            <a href="computers.html">Explore Computers →</a>
-        </div>
-
-        <div class="card">
-            <div class="emoji">🤖</div>
-            <h3>AI Learning Lab</h3>
-            <p>
-                Discover artificial intelligence through
-                classification, prediction, quizzes,
-                handwriting and camera-based experiments.
-            </p>
-            <a href="AI-Learning-Lab/index.html">Explore AI →</a>
-        </div>
+            <div class="emoji">📝</div>
+            <h3>AI Knowledge Quiz</h3>
+            <p>Test your knowledge of Artificial Intelligence and machine learning.</p>
+            <a href="quiz.html">Take AI Quiz →</a>
+        </div> 
 
     </div>
-
 </section>
 
-<!-- TEACHERS SECTION -->
-
-<section class="teachers" id="teachers">
-
-    <div class="teacher-content">
-        <div class="section-title">
-            <h2>For Teachers</h2>
-            <p>Transform ordinary lessons into engaging experiences.</p>
-        </div>
-
-        <p>
-            Smart Learning Lab helps teachers introduce
-            gamification into classroom teaching through
-            interactive activities, educational games,
-            quizzes and creative learning resources.
-        </p>
-
-        <p>
-            Explore practical ideas to make students
-            participate, think, experiment and learn
-            through play.
-        </p>
-    </div>
-
-</section>
-
-<!-- ABOUT SECTION -->
-
-<section id="about">
-
-    <div class="about-content">
-        <div class="section-title">
-            <h2>About Smart Learning Lab</h2>
-        </div>
-
-        <p>
-            Smart Learning Lab is an educational initiative
-            focused on making school learning interactive,
-            meaningful and enjoyable.
-        </p>
-
-        <p>
-            Our goal is to combine education, technology,
-            creativity and gamification to help students
-            become curious and confident learners.
-        </p>
-    </div>
-
-</section>
-
-<!-- CONTACT SECTION -->
-
-<section class="contact" id="contact">
-
+<section class="info">
     <div class="section-title">
-        <h2>Contact Us</h2>
-        <p>Have an idea, suggestion or classroom activity to share?</p>
+        <h2>What is Artificial Intelligence?</h2>
     </div>
 
     <p>
-        Email:
-        <a href="mailto:smartlearninglab26@gmail.com">
-            smartlearninglab26@gmail.com
-        </a>
+        Artificial Intelligence is a field of computer science
+        that develops systems capable of performing tasks
+        that normally require human intelligence.
     </p>
 
+    <p>
+        Machine Learning is a part of AI in which computers
+        learn patterns from data and use those patterns to
+        make predictions or decisions.
+    </p>
 </section>
-
-<!-- FOOTER -->
 
 <footer>
     <p><strong>🎓 SMART LEARNING LAB</strong></p>
-    <p>Learn • Play • Explore • Create</p>
+    <p>LEARN • PLAY • EXPLORE • CREATE</p>
     <p>© 2026 Smart Learning Lab. All rights reserved.</p>
 </footer>
 
