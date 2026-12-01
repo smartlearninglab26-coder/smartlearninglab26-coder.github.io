@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore AI hand gesture recognition using your webcam with Smart Learning Lab.">
+<title>Hand Gesture Recognition | Smart Learning Lab</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --purple: #7654c8;
+    --dark: #52349b;
+    --light: #eee8ff;
+    --bg: #f7f5fc;
+    --text: #24213a;
+    --muted: #77738b;
+    --border: #e9e4f2;
+    --white: #fff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "DM Sans", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+header {
+    background: white;
+    padding: 16px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    gap: 15px;
+}
+
+.brand {
+    color: var(--dark);
+    font-size: 19px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.back-link {
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.hero {
+    text-align: center;
+    padding: 45px 20px;
+    background: linear-gradient(135deg, #eee8ff, #faf8ff);
+}
+
+.hero small {
+    color: var(--dark);
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 43px);
+    margin: 13px 0;
+    color: #332454;
+}
+
+.hero p {
+    max-width: 680px;
+    margin: auto;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: 30px auto 55px;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.step {
+    background: white;
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    font-size: 13px;
+}
+
+.step strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.step span {
+    color: var(--muted);
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    border-radius: 17px;
+    border: 1px solid var(--border);
+    box-shadow: 0 7px 25px rgba(54,35,95,.06);
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.panel h2 {
+    font-size: 19px;
+    margin: 0 0 8px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 17px;
+}
+
+.video-stage {
+    background: #171523;
+    aspect-ratio: 16 / 10;
+    border-radius: 13px;
+    overflow: hidden;
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+#camera-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: none;
+    display: none;
+}
+
+#video-placeholder {
+    position: absolute;
+    inset: 0;
+    color: white;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    padding: 15px;
+}
+
+#video-placeholder span {
+    font-size: 45px;
+}
+
+#video-placeholder p {
+    color: #ddd;
+    font-size: 13px;
+}
+
+#overlay-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+#video-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #159b69;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+#cam-chip {
+    display: inline-block;
+    background: #eee;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+#cam-chip.online {
+    background: #d9f8e9;
+    color: #08784f;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin: 10px 0;
+    font: inherit;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.btn {
+    border: 0;
+    padding: 12px 15px;
+    border-radius: 9px;
+    font-weight: 700;
+}
+
+.btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: var(--purple);
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--dark);
+}
+
+.btn-secondary {
+    background: var(--light);
+    color: var(--dark);
+}
+
+.btn-danger {
+    background: #fff0f1;
+    color: #c43b55;
+}
+
+.camera-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.full-button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.status {
+    background: #f5f2fb;
+    color: var(--dark);
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 13px;
+}
+
+.gesture-result {
+    text-align: center;
+    padding: 28px 15px;
+    background: linear-gradient(135deg, #f1ebff, #faf8ff);
+    border: 1px solid #e7ddff;
+    border-radius: 14px;
+}
+
+#gesture-emoji {
+    font-size: 65px;
+    margin-bottom: 12px;
+}
+
+#gesture-name {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--dark);
+    margin: 10px 0;
+}
+
+#gesture-detail {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.gesture-examples {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.example {
+    text-align: center;
+    padding: 14px 7px;
+    background: #faf9fd;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.example span {
+    display: block;
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.example strong {
+    font-size: 12px;
+}
+
+.tips {
+    background: #fffaf0;
+    border: 1px solid #f4e6c7;
+    color: #705a2c;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.footer strong {
+    color: var(--dark);
+}
+
+@media(max-width:800px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:480px) {
+    header {
+        padding: 13px 4%;
+    }
+
+    .brand {
+        font-size: 15px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .camera-controls {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="brand" href="index.html">🎓 Smart Learning Lab</a>
+    <a class="back-link" href="index.html">← AI Learning Lab</a>
+</header>
+
+<section class="hero">
+    <small>ARTIFICIAL INTELLIGENCE • WEBCAM ACTIVITY</small>
+    <h1>✋ Hand Gesture Recognition</h1>
+    <p>
+        Explore how Artificial Intelligence can recognise
+        hand gestures. Show your hand to the webcam and watch
+        AI track your fingers in real time.
+    </p>
+</section>
+
+<main class="container">
+
+    <div class="steps">
+        <div class="step">
+            <strong>1. Start Camera</strong>
+            <span>Allow access to your webcam.</span>
+        </div>
+
+        <div class="step">
+            <strong>2. Show Your Hand</strong>
+            <span>Keep one hand inside the camera view.</span>
+        </div>
+
+        <div class="step">
+            <strong>3. Explore Gestures</strong>
+            <span>Watch AI recognise your fingers.</span>
+        </div>
+    </div>
+
+    <div class="workspace">
+
+        <div>
+            <section class="panel">
+                <h2>📷 Camera Control</h2>
+                <p class="description">
+                    Start your webcam before starting hand tracking.
+                </p>
+
+                <div id="cam-chip">OFFLINE</div>
+
+                <div class="video-stage" id="main-video-slot">
+                    <video id="camera-video" autoplay muted playsinline></video>
+
+                    <div id="video-placeholder">
+                        <span>✋</span>
+                        <p>Your camera preview will appear here.</p>
+                    </div>
+
+                    <span id="video-badge" hidden>LIVE</span>
+                    <canvas id="overlay-canvas"></canvas>
+                </div>
+
+                <select id="camera-select" aria-label="Select camera">
+                    <option value="">Default camera</option>
+                </select>
+
+                <div class="camera-controls">
+                    <button id="start-camera" class="btn btn-primary" type="button">
+                        ▶ Start Camera
+                    </button>
+
+                    <button id="stop-camera" class="btn btn-danger" type="button" disabled>
+                        ■ Stop Camera
+                    </button>
+                </div>
+
+                <div class="camera-controls">
+                    <button id="refresh-cameras" class="btn btn-secondary" type="button">
+                        ↻ Refresh Cameras
+                    </button>
+
+                    <button id="toggle-mirror" class="btn btn-secondary" type="button">
+                        ⇄ Flip Mirror: Off
+                    </button>
+                </div>
+
+                <div id="camera-status" class="status" role="status">
+                    Checking available cameras...
+                </div>
+
+                <!-- Required by the existing app.js -->
+                <div class="sidebar-card" style="display:none;">
+                    <div class="video-stage"></div>
+                </div>
+
+                <div id="side-cam-status" style="display:none;">
+                    Camera off
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>🖐️ Start Hand Tracking</h2>
+                <p class="description">
+                    Once the camera is running, start the AI hand-tracking model.
+                </p>
+
+                <button
+                    id="toggle-hands"
+                    class="btn btn-primary full-button"
+                    type="button">
+                    ▶ Start Hand Tracking
+                </button>
+
+                <div id="hands-status" class="status" role="status">
+                    Start the camera first, then start hand tracking.
+                </div>
+            </section>
+        </div>
+
+        <div>
+            <section class="panel">
+                <h2>🎯 AI Gesture Result</h2>
+                <p class="description">
+                    The recognised hand gesture appears here in real time.
+                </p>
+
+                <div class="gesture-result">
+                    <div id="gesture-emoji">✋</div>
+
+                    <div id="gesture-name">
+                        Waiting for hand...
+                    </div>
+
+                    <div id="gesture-detail">
+                        Show one hand clearly inside the camera view.
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>👋 Try These Gestures</h2>
+                <p class="description">
+                    Experiment with different finger positions.
+                </p>
+
+                <div class="gesture-examples">
+                    <div class="example">
+                        <span>✊</span>
+                        <strong>Fist</strong>
+                    </div>
+
+                    <div class="example">
+                        <span>☝️</span>
+                        <strong>One</strong>
+                    </div>
+
+                    <div class="example">
+                        <span>✌️</span>
+                        <strong>Two</strong>
+                    </div>
+
+                    <div class="example">
+                        <span>🤟</span>
+                        <strong>Three</strong>
+                    </div>
+
+                    <div class="example">
+                        <span>🖐️</span>
+                        <strong>Four</strong>
+                    </div>
+
+                    <div class="example">
+                        <span>✋</span>
+                        <strong>Open Palm</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="tips">
+                <strong>💡 Tips for better recognition</strong>
+                <br>
+                • Keep your hand inside the camera frame.<br>
+                • Use a well-lit environment.<br>
+                • Keep your palm facing the camera.<br>
+                • Avoid moving your hand too quickly.<br>
+                • Try one hand at a time.
+            </section>
+        </div>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    <strong>SMART LEARNING LAB</strong><br>
+    LEARN • PLAY • EXPLORE • CREATE
+</footer>
+
+<!-- MediaPipe Hands -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
+
+<!-- Existing camera controller -->
+<script src="js/app.js"></script>
+
+<!-- Existing hand gesture recognition -->
+<script src="js/gestures.js"></script>
+
+</body>
+</html>
