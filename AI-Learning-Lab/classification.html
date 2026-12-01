@@ -1,0 +1,731 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore image classification with AI. Train a custom image classifier using your webcam in Smart Learning Lab.">
+    <title>Image Classification | Smart Learning Lab</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --purple: #7654c8;
+            --purple-dark: #52349b;
+            --purple-light: #eee8ff;
+            --bg: #f7f5fc;
+            --white: #ffffff;
+            --text: #24213a;
+            --muted: #77738b;
+            --border: #e9e4f2;
+            --green: #159b69;
+            --red: #d94b62;
+            --shadow: 0 8px 30px rgba(54, 35, 95, 0.07);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "DM Sans", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .topbar {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--purple-dark);
+            font-weight: 800;
+            font-size: 19px;
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            background: var(--purple-light);
+            border-radius: 13px;
+            font-size: 23px;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--purple-dark);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 10px 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .back-link:hover {
+            background: var(--purple-light);
+        }
+
+        .hero {
+            padding: 48px 20px 35px;
+            text-align: center;
+            background: linear-gradient(135deg, #f0eaff, #faf8ff);
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 7px 14px;
+            background: #ffffff;
+            border: 1px solid #e4d9ff;
+            border-radius: 30px;
+            color: var(--purple-dark);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 45px);
+            margin: 16px 0 10px;
+            color: #332454;
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: auto;
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        .container {
+            width: min(1150px, 92%);
+            margin: 32px auto 60px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .step {
+            background: var(--white);
+            padding: 17px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--purple-light);
+            color: var(--purple-dark);
+            font-weight: 800;
+        }
+
+        .step strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .step small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 23px;
+            box-shadow: var(--shadow);
+            margin-bottom: 22px;
+            min-width: 0;
+        }
+
+        .panel h2 {
+            font-size: 19px;
+            margin: 0 0 7px;
+        }
+
+        .panel-description {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 0 0 18px;
+        }
+
+        .camera-frame {
+            position: relative;
+            background: #171523;
+            border-radius: 14px;
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
+            display: grid;
+            place-items: center;
+        }
+
+        #camera-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transform: scaleX(-1);
+        }
+
+        #camera-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #camera-placeholder span {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        #camera-placeholder p {
+            margin: 0;
+            color: #d5d0e4;
+            font-size: 13px;
+        }
+
+        .camera-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #ffffff;
+            color: var(--text);
+            outline: none;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 0 3px rgba(118, 84, 200, 0.1);
+        }
+
+        .camera-select {
+            margin-top: 12px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: var(--purple);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--purple-dark);
+        }
+
+        .btn-secondary {
+            background: var(--purple-light);
+            color: var(--purple-dark);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #e3d8ff;
+        }
+
+        .btn-danger {
+            background: #fff0f1;
+            color: var(--red);
+        }
+
+        .btn-success {
+            background: #e4f7ef;
+            color: #08784f;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 17px;
+        }
+
+        .form-row input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .class-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 25px 15px;
+            border: 1px dashed #d9d0e9;
+            border-radius: 12px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .model-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .model-status {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 12px;
+            border-radius: 10px;
+            background: #f5f2fb;
+            color: var(--purple-dark);
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 16px;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #d59a32;
+            flex-shrink: 0;
+        }
+
+        .training-box {
+            margin-top: 12px;
+            padding: 13px;
+            border-radius: 10px;
+            background: #faf9fd;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+            min-height: 45px;
+        }
+
+        .prediction-box {
+            text-align: center;
+            background: linear-gradient(135deg, #f1ebff, #faf8ff);
+            border: 1px solid #e7ddff;
+            border-radius: 14px;
+            padding: 23px 15px;
+        }
+
+        .prediction-icon {
+            font-size: 38px;
+        }
+
+        .prediction-label {
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--purple-dark);
+            margin: 10px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .confidence-track {
+            height: 10px;
+            border-radius: 20px;
+            background: #e1d9f1;
+            overflow: hidden;
+            margin: 15px 0 8px;
+        }
+
+        #confidence-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #7654c8, #a58ae9);
+            border-radius: 20px;
+            transition: width 0.3s;
+        }
+
+        #confidence-text {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .tips {
+            background: #fffaf0;
+            border: 1px solid #f4e6c7;
+            border-radius: 13px;
+            padding: 16px;
+            font-size: 13px;
+            color: #705a2c;
+            line-height: 1.7;
+        }
+
+        .tips strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: var(--muted);
+            font-size: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer strong {
+            color: var(--purple-dark);
+        }
+
+        @media (max-width: 800px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .topbar {
+                padding: 12px 4%;
+            }
+
+            .brand {
+                font-size: 15px;
+            }
+
+            .brand-icon {
+                width: 36px;
+                height: 36px;
+            }
+
+            .hero {
+                padding: 35px 17px;
+            }
+
+            .panel {
+                padding: 17px;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+
+            .camera-controls,
+            .model-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="brand" href="index.html">
+        <span class="brand-icon">🎓</span>
+        <span>Smart Learning Lab</span>
+    </a>
+
+    <a class="back-link" href="index.html">
+        ← AI Learning Lab
+    </a>
+</header>
+
+<section class="hero">
+    <span class="eyebrow">ARTIFICIAL INTELLIGENCE • ACTIVITY 01</span>
+    <h1>🧠 Image Classification</h1>
+    <p>
+        Teach your computer to recognise objects!
+        Create your own image categories, capture examples
+        using your webcam and let AI make predictions.
+    </p>
+</section>
+
+<main class="container">
+
+    <section class="steps">
+        <div class="step">
+            <span class="step-number">1</span>
+            <div>
+                <strong>Create Classes</strong>
+                <small>Add categories such as Apple and Banana</small>
+            </div>
+        </div>
+
+        <div class="step">
+            <span class="step-number">2</span>
+            <div>
+                <strong>Capture Examples</strong>
+                <small>Show objects to your webcam</small>
+            </div>
+        </div>
+
+        <div class="step">
+            <span class="step-number">3</span>
+            <div>
+                <strong>Train and Predict</strong>
+                <small>Let AI identify an object</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="workspace">
+
+        <!-- LEFT COLUMN -->
+        <div>
+
+            <section class="panel">
+                <h2>📷 Live Camera</h2>
+                <p class="panel-description">
+                    Start your camera and show an object to the AI.
+                </p>
+
+                <div class="camera-frame">
+                    <video
+                        id="camera-video"
+                        autoplay
+                        muted
+                        playsinline>
+                    </video>
+
+                    <div id="camera-placeholder">
+                        <span>📷</span>
+                        <p>Your camera preview will appear here.</p>
+                    </div>
+                </div>
+
+                <select
+                    id="camera-select"
+                    class="camera-select"
+                    aria-label="Select camera">
+                    <option value="">Default camera</option>
+                </select>
+
+                <div class="camera-controls">
+                    <button
+                        id="start-camera"
+                        class="btn btn-primary"
+                        type="button">
+                        ▶ Start Camera
+                    </button>
+
+                    <button
+                        id="stop-camera"
+                        class="btn btn-danger"
+                        type="button">
+                        ■ Stop Camera
+                    </button>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>📚 Create Your Image Classes</h2>
+                <p class="panel-description">
+                    Add the objects you want your AI model to learn.
+                    For example, create classes called Apple and Banana.
+                </p>
+
+                <form id="class-form">
+                    <div class="form-row">
+                        <input
+                            id="class-name"
+                            type="text"
+                            placeholder="Enter class name (e.g. Apple)"
+                            maxlength="30"
+                            required>
+
+                        <button
+                            class="btn btn-primary"
+                            type="submit">
+                            + Add Class
+                        </button>
+                    </div>
+                </form>
+
+                <div id="class-list" class="class-list">
+                    <div class="empty-state">
+                        <div style="font-size:30px; margin-bottom:8px;">🏷️</div>
+                        No classes created yet.<br>
+                        Add your first class above.
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div>
+
+            <section class="panel">
+                <h2>🤖 Train Your AI Model</h2>
+                <p class="panel-description">
+                    Capture examples for each class. The AI will use
+                    these examples to recognise objects.
+                </p>
+
+                <button
+                    id="train-button"
+                    class="btn btn-primary"
+                    type="button"
+                    style="width:100%;">
+                    🧠 Train AI Model
+                </button>
+
+                <div class="model-status" id="model-status">
+                    <span class="status-dot"></span>
+                    <span>Loading AI model...</span>
+                </div>
+
+                <div
+                    id="training-status"
+                    class="training-box">
+                    <strong>Training information</strong>
+                    <div id="training-message">
+                        Add at least two classes and capture examples
+                        before training your model.
+                    </div>
+                </div>
+
+                <div class="model-actions">
+                    <button
+                        id="predict-button"
+                        class="btn btn-success"
+                        type="button"
+                        disabled>
+                        🔍 Identify Object
+                    </button>
+
+                    <button
+                        id="reset-button"
+                        class="btn btn-secondary"
+                        type="button">
+                        ↻ Reset Experiment
+                    </button>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>🎯 AI Prediction</h2>
+                <p class="panel-description">
+                    Your AI's prediction will appear here.
+                </p>
+
+                <div class="prediction-box">
+                    <div class="prediction-icon">🔍</div>
+
+                    <div
+                        id="prediction-label"
+                        class="prediction-label">
+                        Waiting for prediction...
+                    </div>
+
+                    <div class="confidence-track">
+                        <div id="confidence-fill"></div>
+                    </div>
+
+                    <div id="confidence-text">
+                        Confidence: 0%
+                    </div>
+                </div>
+            </section>
+
+            <section class="tips">
+                <strong>💡 Tips for better AI results</strong>
+                • Capture several examples for each class.<br>
+                • Use good lighting.<br>
+                • Keep objects clearly visible.<br>
+                • Change the object's position and angle.<br>
+                • Use different backgrounds when possible.
+            </section>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <strong>SMART LEARNING LAB</strong><br>
+    LEARN • PLAY • EXPLORE • CREATE<br><br>
+    An interactive AI learning experience.
+</footer>
+
+<!-- TensorFlow.js and AI libraries -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/knn-classifier"></script>
+
+<!-- Custom classification logic -->
+<script src="js/classification.js"></script>
+
+</body>
+</html>
