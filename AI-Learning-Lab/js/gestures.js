@@ -1,4 +1,3 @@
-
 (() => {
     "use strict";
 
@@ -109,8 +108,10 @@
         const cropX = (renderedWidth - canvasWidth) / 2;
         const cropY = (renderedHeight - canvasHeight) / 2;
 
+        const normalizedX = window.AILab?.mirrored ? (1 - point.x) : point.x;
+
         return {
-            x: point.x * renderedWidth - cropX,
+            x: normalizedX * renderedWidth - cropX,
             y: point.y * renderedHeight - cropY
         };
     }

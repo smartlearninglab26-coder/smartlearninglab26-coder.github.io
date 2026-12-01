@@ -1,4 +1,3 @@
-
 (() => {
   const video = document.getElementById("camera-video");
   const overlay = document.getElementById("overlay-canvas");
@@ -8,11 +7,24 @@
   const camChip = document.getElementById("cam-chip");
   const startBtn = document.getElementById("start-camera");
   const stopBtn = document.getElementById("stop-camera");
+  const mirrorBtn = document.getElementById("toggle-mirror");
   const placeholder = document.getElementById("video-placeholder");
   const badge = document.getElementById("video-badge");
 
   let stream = null;
   let selectedDevice = "";
+  let isMirrored = false;
+
+  function applyMirrorTransform() {
+    const transformValue = isMirrored ? "scaleX(-1)" : "none";
+    if (video) video.style.transform = transformValue;
+    if (mirrorBtn) {
+      mirrorBtn.textContent = isMirrored ? "⇄ Flip Mirror: On" : "⇄ Flip Mirror: Off";
+    }
+    document.dispatchEvent(
+      new CustomEvent("camera-mirror-changed", { detail: { mirrored: isMirrored } })
+    );
+  }
 
   function clearOverlay() {
     const ctx = overlay.getContext("2d");
@@ -90,7 +102,7 @@
 
       video.srcObject = stream;
       video.style.display = "block";
-      video.style.transform = "none";
+      applyMirrorTransform();
 
       await video.play();
 
@@ -166,6 +178,13 @@
   document.getElementById("refresh-cameras")
     .addEventListener("click", () => refreshCameras(false));
 
+  if (mirrorBtn) {
+    mirrorBtn.addEventListener("click", () => {
+      isMirrored = !isMirrored;
+      applyMirrorTransform();
+    });
+  }
+
   startBtn.addEventListener("click", startCamera);
   stopBtn.addEventListener("click", () => stopCamera(false));
 
@@ -174,6 +193,7 @@
     () => refreshCameras(!!stream)
   );
 
+  applyMirrorTransform();
   refreshCameras();
 
   window.AILab = {
@@ -185,6 +205,13 @@
     },
     get cameraOn() {
       return !!stream;
+    },
+    get mirrored() {
+      return isMirrored;
+    },
+    setMirrored(value) {
+      isMirrored = Boolean(value);
+      applyMirrorTransform();
     }
   };
 })();
